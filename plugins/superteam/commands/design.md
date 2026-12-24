@@ -52,7 +52,7 @@ allowed-tools: Agent, Skill, Read, Write, Edit, Grep, Glob, Bash, TodoWrite, Ask
   - 单方案（只派 1 个 PM）：主会话在 `features/` 建/补 `features.json` 的 epic 条目与 feature 目录，PM 写 `features/features.json` 与 `features/<epic>/<feature>/contract.json`。
   - 多方案（派 2 个或用户要比较）：每个方案落 `.claude/delivery/<id>/proposals/<pm>/features/`，互不覆盖。
 - 派工 prompt 按交付流「派工契约」给全；派发前跑 `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/delivery_dispatch.py" --check` 校验。传需求议题、契约路径、三层产出要求。PM 用 Write/Edit 在给定路径填正文，不新建骨架、不跨方案写。
-- 三层产出是：epic 与 feature 划分（`features.json`）、各 story（`contract.json`）。模板 `product-design:pm-prd` 和 `pm-story-split` 由 PM 自己加载。
+- 三层产出是：epic 与 feature 划分（`features.json`）、各 story（`contract.json`）。模板 `product:pm-prd` 和 `pm-story-split` 由 PM 自己加载。
 - 既有 feature 做增量时，先让 PM 读兄弟 story 和拆分轴。
 - PM 各跑各的上下文，互不共享。每份方案都要有主方案、备选思路、建议归属、待确认点。
 - todolist 可以分组，每组派一个 PM 并行。PM 脑暴可以同批并行；汇总、定稿、收口串行。
@@ -87,7 +87,7 @@ PM 直接写主会话指定的契约路径；主会话只做收口：features �
 - 单方案：PM 已写进 `features/`，主会话直接核验。
 - 多方案：主会话把选中方案的 `.claude/delivery/<id>/proposals/<pm>/features/` 子树 `mv` 到 `features/`，其余留在交付工作区或删除；既有 epic 只 promote 新增 feature / story，目标已存在就停下问用户。
 - epic 层：PM 写 `features/features.json` 的 `epics[]`（feature 挂在 epic 下）。
-- feature 层：主会话建 `feature-<english-kebab>/` 目录；PM 写 `contract.json` 的 `stories[]`，新建 story 的 `status` 写 `planned`（状态规则见 `product-design:requirements-design` 的 `requirements-lifecycle`「contract.json」节）。
+- feature 层：主会话建 `feature-<english-kebab>/` 目录；PM 写 `contract.json` 的 `stories[]`，新建 story 的 `status` 写 `planned`（状态规则见 `product:requirements-design` 的 `requirements-lifecycle`「contract.json」节）。
 - story 层：`story-*.md` 写需求内容；`contract.json` 只放状态与 `test` / `impl` 关联，不写 scenario。
 - 没有文档库时，建轻量交付卡。需求稿由 PM 落 `.claude/delivery/<id>/PRODUCT.md`，技术设计落 `DESIGN.md`，并在报告里说明。
 - 站内文件用 markdown 相对链接，禁绝对路径。
@@ -124,5 +124,5 @@ PM 直接写主会话指定的契约路径；主会话只做收口：features �
 - 角色：`superteam:product-manager`、`superteam:product-reviewer`
 - 调研：主会话直做；需要隔离上下文时派宿主 Explore，不产出需求文档。
 - 方法论：按需加载 `product-design:pm-prioritize`。
-- 模板：`product-design:pm-prd`、`product-design:pm-story-split`。
+- 模板：`product:pm-prd`、`product:pm-story-split`。
 - 下一步：`/superteam:director <specId>`。

@@ -70,8 +70,8 @@ skills:
 ## 加载
 
 - 公共契约：`superteam:agile-agent-protocol`；预载不可用时用 Skill 工具加载，仍拿不到返回 `BLOCKED(契约未加载)`。
-- 核心 skill：`product-design:requirements-design`，含 requirements-lifecycle 与 cases-e2e。
-- AC 细则按 `product-design:pm-story-split` 正文，标识规则按其 `references/identifiers.md`。
+- 核心 skill：`product:requirements-design`，含 requirements-lifecycle 与 cases-e2e。
+- AC 细则按 `product:pm-story-split` 正文，标识规则按其 `references/identifiers.md`。
 - 项目 requirements 规则与本地同领域方法论 skill 存在则读，取更严者。
 
 ## 流程

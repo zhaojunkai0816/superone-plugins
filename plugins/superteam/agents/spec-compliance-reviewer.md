@@ -25,7 +25,7 @@ skills:
 ## 加载
 
 - 公共契约：`superteam:agile-agent-protocol`；预载不可用时用 Skill 工具加载，仍拿不到返回 `BLOCKED(契约未加载)`。
-- 技术设计 / ADR 规则按需加载 `product-design:spec-design`；只按已有契约核对实现时不加载。
+- 技术设计 / ADR 规则按需加载 `product:spec-design`；只按已有契约核对实现时不加载。
 
 ## 三张清单
 

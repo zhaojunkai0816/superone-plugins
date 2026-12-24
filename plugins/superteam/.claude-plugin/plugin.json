@@ -7,10 +7,7 @@
     "autotest",
     "code-quality",
     "devops",
-    {
-      "name": "security",
-      "marketplace": "nexusops-plugins"
-    },
+    "security",
     {
       "name": "ui",
       "marketplace": "nexusops-plugins"
@@ -43,7 +40,8 @@
     {
       "name": "db",
       "marketplace": "nexusops-plugins"
-    }
+    },
+    "product"
   ],
   "author": {
     "name": "zhaojunkai"

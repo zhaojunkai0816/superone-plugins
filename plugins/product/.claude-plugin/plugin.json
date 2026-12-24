@@ -1,0 +1,9 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
+  "name": "product",
+  "version": "1.0.0",
+  "description": "团队产品需求与契约规范：需求分流与文档守卫 hook + epic/feature 契约（features.json）+ story 拆分与 contract.json + 技术规格 spec.md 与 ADR 边界（requirements-design / spec-design / pm-prd / pm-story-split）。",
+  "author": {
+    "name": "zhaojunkai"
+  }
+}

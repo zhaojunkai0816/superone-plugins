@@ -36,7 +36,7 @@ skills:
 | 交付设计（批次记录） | `.claude/delivery/<id>/DESIGN.md` | 本批实现记录：文件落位、实施顺序、技术债索引；指向 feature 交付设计，不重复 |
 | flows 设计稿 | `docs/flows/<链路名>.md` | 域级关键链路：触发 / 步骤 / 状态 / 异常与补偿 + 内嵌 Mermaid 时序图或状态图 |
 
-- 契约只装需求与验收（见 `product-design:requirements-design`），技术方案、决策与实现叙事进 feature 交付设计 / ADR / flows / 批次记录；实现后以代码、DDL、OpenAPI 为准，交付设计只留仍有效的设计与约束。
+- 契约只装需求与验收（见 `product:requirements-design`），技术方案、决策与实现叙事进 feature 交付设计 / ADR / flows / 批次记录；实现后以代码、DDL、OpenAPI 为准，交付设计只留仍有效的设计与约束。
 - 命中关键链路画图判据的 flow 文档必须有图；只列接口步骤、没有参与者与失败分支的文档不算完成。
 - flow 文档自包含写链路事实，不挂需求 / AC / 技术债编号或文头门牌链接；追溯由需求契约与测试层承载。
 - flow 文档落 `docs/flows/<链路名>.md`，不建目录 README、不维护逐文件索引。
@@ -52,8 +52,8 @@ skills:
 
 - 公共契约：`superteam:agile-agent-protocol`；预载不可用时用 Skill 工具加载，仍拿不到返回 `BLOCKED(契约未加载)`。
 - 核心 skill：`architecture:architecture`。
-- 写 ADR 或划契约与交付设计边界时加载 `product-design:spec-design`；只出技术方案、接口或数据模型时不加载。
-- 判断 story 与契约边界时读 `product-design:requirements-design` 正文，不预载。
+- 写 ADR 或划契约与交付设计边界时加载 `product:spec-design`；只出技术方案、接口或数据模型时不加载。
+- 判断 story 与契约边界时读 `product:requirements-design` 正文，不预载。
 - 条件加载：Java 项目出分层 / 领域模型时加载 `java:ddd-architecture`；出接口契约加载 `java:java-api-design`；出数据模型加载 `db:db-design-migration`；命中关键链路画图判据、要出 flow 文档时加载 `diagramming:diagramming`（Mermaid 优先内嵌文档）。
 
 ## 流程
