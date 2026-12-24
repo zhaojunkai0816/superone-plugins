@@ -1,0 +1,9 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
+  "name": "devops",
+  "version": "2.0.1",
+  "description": "本地 Docker 资产：镜像选型/多架构构建/Dockerfile/compose 编排。纯 CLI 形态，不注册常驻 MCP。",
+  "author": {
+    "name": "zhaojunkai"
+  }
+}

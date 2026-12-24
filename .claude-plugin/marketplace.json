@@ -1,0 +1,90 @@
+{
+  "name": "nexusops-team-plugins",
+  "description": "NexusOps 团队插件市场：团队实践体系与运行时基础设施（superteam 团队协作契约与交付编排 / refactor 存量重构专项 / guardian 会话守护与交接 / observability 观测采集 / dashboard 驾驶舱）。通用方法论与技术栈插件来自 nexusops-plugins 市场。",
+  "owner": {
+    "name": "zhaojunkai"
+  },
+  "plugins": [
+    {
+      "name": "superteam",
+      "source": "./plugins/superteam",
+      "description": "团队实践体系：团队协作契约与协作 SOP、敏捷交付编排（17 角色 agent + director/design/ui/quick/status 入口）、项目初始化与团队工程标准落地、技术栈脚手架、知识库治理、版本与 worktree 规范、观测与自改进闭环、Feature 级 UI 状态契约与交付守卫 hook",
+      "version": "1.0.0"
+    },
+    {
+      "name": "guardian",
+      "source": "./plugins/guardian",
+      "description": "会话运行时守护与接续：守失败循环、并发写冲突、上下文水位（常亮状态行 + 强制交接）三个失控面，超限强制交接续做（单活跃槽、结构门禁、工作空间租约），/guardian:handoff 手动交接与续做提示词，/guardian:status 看板。",
+      "version": "1.14.3"
+    },
+    {
+      "name": "observability",
+      "source": "./plugins/observability",
+      "description": "跨项目观测采集：全事件快照、模式提炼与进程内补采，落全局台账。",
+      "version": "1.0.1"
+    },
+    {
+      "name": "dashboard",
+      "source": "./plugins/dashboard",
+      "description": "项目驾驶舱入口：/dashboard 启动并打开 NexusOps 驾驶舱网页（总览、会话与子代理 Skill、覆盖率、Hooks 门禁流水、观测台账），服务随会话退出；依赖 nexusops-dashboard 命令",
+      "version": "0.2.2"
+    },
+    {
+      "name": "java",
+      "source": "./plugins/java",
+      "description": "Java 后端编码规范 skill 集：DDD 分层/校验/日志/异常/缓存/并发防护/敏感数据/接口文档/单测/Flyway 迁移整合/Maven 配置项目化与依赖治理/性能取证 + PostToolUse lint hook 两档分流。",
+      "version": "1.40.1"
+    },
+    {
+      "name": "python",
+      "source": "./plugins/python",
+      "description": "Python 服务端（FastAPI）编码规范 skill 集：质量门禁（uv+ruff+mypy strict+docstring 门）/分层架构/接口契约/数据访问/异步/测试/可观测/性能取证。仅覆盖 FastAPI 栈。",
+      "version": "2.12.0"
+    },
+    {
+      "name": "go",
+      "source": "./plugins/go",
+      "description": "Go 服务端 / gRPC / CLI / 后台 worker 编码规范 skill 集：质量门禁（gofmt/go vet/go test -race）/包边界/接口契约/数据访问/并发/错误/测试/可观测/性能取证/CLI 与 worker。",
+      "version": "0.6.0"
+    },
+    {
+      "name": "react",
+      "source": "./plugins/react",
+      "description": "React 前端编码规范 skill + PostToolUse lint hook：编码方法论（目录组织 / 组件库选型默认 shadcn/ui / 状态管理 / 复杂交互组件 / 就近 API / 分批编码与 Gate）+ 注释门（eslint-plugin-jsdoc）。框架级通用，项目特化靠 agent Grep 现状",
+      "version": "1.23.0"
+    },
+    {
+      "name": "vue",
+      "source": "./plugins/vue",
+      "description": "Vue 3 前端 skill 矩阵：主方法论（组合式 API/目录组织/组件库选型默认 element-plus）+ 编码规范/状态管理（Pinia）/性能/测试专项 + PostToolUse lint hook + 注释门（eslint-plugin-jsdoc）。框架级通用，不绑 UI 库",
+      "version": "1.22.1"
+    },
+    {
+      "name": "autotest",
+      "source": "./plugins/autotest",
+      "description": "自动化测试一体插件：补测编排入口 /autotest:gaps + pytest 测试一体（接口/BDD 剧本/UI 自动化）+ 测试设计与变异门（test-design/结果锚点/样例值+结果变异）+ autotest-loop 补测闭环（覆盖率 CLI）。工具链强制 uv + ruff + pytest",
+      "version": "5.3.2"
+    },
+    {
+      "name": "code-review",
+      "source": "./plugins/code-review",
+      "description": "代码审查方法论（审查者+被审者双视角）：按规模分诊审查深度/独立会话对抗偏差/深挖防误报/分级结论/重审纪律 + 各栈审查信号库；/review 多角度并行审查入口（分诊角度集、派单角度审查员、合并分级报告落盘）；pr-reviewer 合并前把关。",
+      "version": "1.19.0"
+    },
+    {
+      "name": "code-quality",
+      "source": "./plugins/code-quality",
+      "description": "代码质量度量硬门：CRAP 风险分 / 源码变异与 AC 样例变异 / 结构重复检测；变异按栈路由 PIT / Stryker / mutmut / cosmic-ray，mutator 做跨栈统一快照",
+      "version": "1.1.5"
+    },
+    {
+      "name": "devops",
+      "source": "./plugins/devops",
+      "description": "本地 Docker 资产：镜像选型/多架构构建/Dockerfile/compose 编排。纯 CLI 形态，不注册常驻 MCP。",
+      "version": "2.0.1"
+    }
+  ],
+  "allowCrossMarketplaceDependenciesOn": [
+    "nexusops-plugins"
+  ]
+}

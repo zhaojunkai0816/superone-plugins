@@ -1,0 +1,4 @@
+#!/bin/sh
+root="$(git rev-parse --show-toplevel)"
+bash "$root/scripts/commit-gate.sh" || exit $?
+{{PRE_COMMIT_EXTRA}}

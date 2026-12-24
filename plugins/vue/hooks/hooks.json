@@ -1,0 +1,47 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/scripts/nexusops-host.sh\" doctor vue profile.json Vue",
+            "timeout": 10,
+            "shell": "bash",
+            "onFailure": "continue",
+            "statusMessage": "检查 Vue 检查工具是否可用"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write|NotebookEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/scripts/nexusops-host.sh\" lint vue vue ts,js,tsx,jsx,vue,mjs,cjs profile.json post",
+            "timeout": 15,
+            "shell": "bash",
+            "onFailure": "continue",
+            "statusMessage": "检查代码是否符合 Vue 规范"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/scripts/nexusops-host.sh\" lint vue vue ts,js,tsx,jsx,vue,mjs,cjs profile.json stop",
+            "timeout": 30,
+            "shell": "bash",
+            "onFailure": "continue",
+            "statusMessage": "复查改动是否符合 Vue 规范"
+          }
+        ]
+      }
+    ]
+  }
+}

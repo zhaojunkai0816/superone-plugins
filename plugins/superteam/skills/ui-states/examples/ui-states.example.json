@@ -1,0 +1,92 @@
+{
+  "$schema": "urn:nexusops:ui-states:v1",
+  "schemaVersion": 1,
+  "feature": "checkout",
+  "stories": ["order-003"],
+  "source": "../references/ui-states.md",
+  "screens": [
+    {
+      "id": "checkout",
+      "title": "结算页",
+      "route": "/checkout",
+      "changeScope": { "locked": ["#cart-list"] },
+      "states": [
+        {
+          "id": "default",
+          "anchor": "Checkout > CouponCard",
+          "condition": "商品未设置优惠",
+          "expected": "展示单行优惠入口，点击打开二次确认",
+          "ac": ["order-003-ac1"],
+          "entry": true
+        },
+        {
+          "id": "loading",
+          "anchor": "Checkout > 结算主体",
+          "condition": "结算数据请求中",
+          "expected": "展示骨架屏，不闪空态",
+          "type": "loading"
+        },
+        {
+          "id": "empty",
+          "anchor": "Checkout > 商品列表",
+          "condition": "购物车为空",
+          "expected": "展示空态与返回商品页入口",
+          "type": "empty"
+        },
+        {
+          "id": "error",
+          "anchor": "Checkout > 结算主体",
+          "condition": "结算接口失败",
+          "expected": "展示错误说明与重试按钮",
+          "type": "error"
+        },
+        {
+          "id": "confirm",
+          "anchor": "CouponConfirmDialog",
+          "condition": "点击优惠入口",
+          "expected": "打开二次确认弹窗，确认后提交，取消关闭",
+          "type": "open"
+        },
+        {
+          "id": "submitting",
+          "anchor": "CouponConfirmDialog > 确认按钮",
+          "condition": "弹窗内点击确认",
+          "expected": "确认按钮 loading 且禁用，防重复提交",
+          "type": "submitting"
+        }
+      ],
+      "transitions": [
+        { "from": "default", "on": "click-coupon", "to": "confirm", "effect": "打开确认弹窗" },
+        { "from": "confirm", "on": "cancel", "to": "default", "effect": "关闭弹窗，不提交" },
+        { "from": "confirm", "on": "submit", "to": "submitting", "effect": "提交优惠选择" },
+        {
+          "from": "submitting",
+          "on": "success",
+          "to": "default",
+          "effect": "关闭弹窗并刷新结算",
+          "ac": ["order-003-ac2"]
+        }
+      ],
+      "coverage": [
+        { "item": "loading", "status": "covered", "state": "loading" },
+        { "item": "empty", "status": "covered", "state": "empty" },
+        { "item": "no-match", "status": "n-a", "reason": "结算页没有搜索结果筛选" },
+        { "item": "error", "status": "covered", "state": "error" },
+        { "item": "permission", "status": "n-a", "reason": "结算页对已登录用户统一可见" },
+        { "item": "extreme", "status": "n-a", "reason": "优惠金额上限由后端校验，前端不单独出态" },
+        { "item": "disabled", "status": "n-a", "reason": "入口不随数据禁用" },
+        { "item": "submitting", "status": "covered", "state": "submitting" },
+        { "item": "success", "status": "n-a", "reason": "成功后回到默认态并刷新数据" },
+        { "item": "failure", "status": "n-a", "reason": "失败复用 error 态提示" },
+        { "item": "overlay-close", "status": "covered", "state": "confirm" },
+        { "item": "unsaved-leave", "status": "n-a", "reason": "弹窗内没有未保存表单" },
+        {
+          "item": "responsive-overflow",
+          "status": "n-a",
+          "reason": "结算页为单列布局，390px 下自然折行"
+        }
+      ],
+      "annotations": [{ "anchor": "Checkout > CouponCard", "text": "优惠入口仅在活动期间出现" }]
+    }
+  ]
+}

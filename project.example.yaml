@@ -1,0 +1,101 @@
+# project.example.yaml —— 配置载体模板（入库，只放占位符 / 空值，禁真实凭据）
+#
+# 复制为 project.yaml 填团队共享配置（入库）；机器私有值另建 project.local.yaml
+# （同结构，gitignore，读取时深合并覆盖 project.yaml）。
+# 顶层键固定 nexusops，按消费方分节：project / preset / rules / version / exemptions / knowledge / refactor / autotest_loop / mutation / env。
+# 解析统一由 nexusops-plugins CLI 负责（bash hook 不解析 YAML）。规范见 .claude/rules/plugin-development.md。
+
+nexusops:
+  # ⓪ 跨插件共享项目信息
+  project:
+    name: ""                      # 项目名；空 = 按 git 仓名推导。autotest-loop / dashboard 等共读
+
+  # ① 规则预设 + nexusops-plugins CLI 运行配置
+  preset: ""                      # 规则预设：预设名（机器级 ~/.nexusops/preset 按名解析，NEXUSOPS_PRESET_HOME 可覆盖）、预设目录（项目内相对路径）或包名；空 / false / 省略 = 不加载技术栈规则；机器私有绝对路径放 project.local.yaml
+  rules:
+    overrides: {}                 # 逐条调档：规则 ID → off / warn / error，如 {java-collection-list-suffix: warn}
+    provenance:
+      enabled: false              # 提交溯源（ADR-20261121）：true 开启 commit-msg 注入 Provenance-Session + post-commit 本地台账
+      tool_env_map: {}            # 工具检测链（可选；缺省内置 Claude Code / ZCode / Cursor），如 {claude-code: CLAUDE_CODE_SESSION_ID}
+      tool_signature_map: {}      # 宿主未注入 Co-Authored-By 时的兜底署名（工具 → "Name <email>"），如 {claude-code: "Claude Code <noreply@anthropic.com>"}
+    lint:
+      scan_paths: []              # 按栈圈定 lint 生效目录，如 {pytest: [autotest], java: [server]}
+    commit:
+      credentials:
+        allow_paths: []           # 凭据豁免路径，如 [config/app.example.yaml]
+    push:
+      protected_branches: []      # 受保护分支，如 [main, master]
+    ac: {}                        # nexusops-autotest ac 覆盖（enabled / requirements / id_pattern / require_layer / layers）；缺省扫 features/**/story-*.md，测试层取同目录 contract.json 的 acs[].test.layer（小写 unit / api / ui / e2e）
+    scenario: {}                  # nexusops-autotest scenario 覆盖（enabled / spec）；缺省扫 features/**/spec.md 的「业务链路覆盖矩阵」节
+    css_prefix: ""                # scoped css 类前缀（react R07 校验口径，如 superone）
+
+  # ② 版本模块（选装，单开关；方法论见 superteam:version-management）
+  version:
+    enabled: false                # true = SemVer 发版流程 + version-freeze 门禁（Maven 字面布局叠加 pom-sync）；false / 省略 = 不启用，不检查、不阻塞。不生成 rules/versioning.md
+
+  # ③ 规则豁免：nexusops-plugins CLI 读取
+  exemptions:
+    # 统一豁免（规则 ID + 路径 glob；CLI lint / docs check 各自消费本域规则）。
+    # 例：
+    #   - rule: <规则 ID>
+    #     paths: [plugins/superteam/**]
+    #     reason: 上游同步期间临时放行
+    ignore: []
+
+  # ④ refactor 插件项目级配置（scope / commands / baseline 策略；机器私有值本节放 project.local.yaml）
+  refactor: {}
+
+  # ⑥ autotest-loop 覆盖率闭环采集（nexusops-autotest-loop-cli 消费；项目名读 project.name）
+  autotest_loop:
+    enabled: false                # true 才注入采集配置
+    # unit:                       # 单元测试覆盖率
+    #   java:
+    #     exec: target/site/jacoco/jacoco.exec   # 单文件或列表；多模块列列表合并
+    #     classfiles: [target/classes]
+    #   web:
+    #     exec: coverage/coverage-final.json     # istanbul JSON 仅单文件
+    #     source_root: .
+    #   tests: [target/surefire-reports/*.xml]   # JUnit XML / vitest JSON
+    # auto:                       # 自动化测试覆盖率；一次跑测可同时出前后端
+    #   java:
+    #     exec: target/site/jacoco-it/jacoco.exec
+    #     classfiles: [target/classes]
+    #   web:
+    #     exec: coverage-e2e/coverage-final.json
+    #     source_root: .
+    #   tests: [reports/junit.xml]
+
+  # ⑦ 变异测试：源码变异（栈原生配置）+ AC 样例变异（自动化测试工程 tests/mutation）
+  mutation:
+    enabled: false                # true 才启用变异作业
+    # source:                     # 源码变异；引擎配置优先写栈原生文件（pom.xml / stryker.config.json / pyproject.toml）
+    #   backend:
+    #     engine: auto            # auto / pit
+    #     scope: []               # 模块或目录，如 [server/platform/platform-infrastructure]
+    #     exclude: []             # 排除 glob，如 [**/dto/**, **/*Po.java, **/generated/**]
+    #     floor: 0                # 模块级变异分数下限（0-100；0 = 未设）
+    #     exemptions: []          # 等价变异体豁免台账路径，如 [test/exemptions/mutation-exemptions.md]
+    #   web:
+    #     engine: auto            # auto / stryker
+    # ac:                         # AC 样例变异；路径相对项目根（自动化测试工程通常为 autotest/）
+    #   examples: autotest/tests/mutation/examples
+    #   runner: ""
+
+  # ⑧ 机器私有 KEY→value 展平（hook 用 `eval "$(nexusops-plugins env)"` 读取）
+  env: {}
+    # JAVA_LINT_FAILURE_MODE: open
+    # NEXUSOPS_RULES_BIN: /usr/local/bin/nexusops-plugins
+    # guardian 主工作区写门（默认 off，项目显式设 deny 才拦主检出写入）
+    # GUARDIAN_MAIN_CHECKOUT_MODE: deny
+    # guardian 上下文水位（键语义见 guardian README；窗口按显式配置 → 项目映射/内置表 → [1m]/别名推断 → 1M）
+    # GUARDIAN_CONTEXT_MODE: warn
+    # GUARDIAN_CONTEXT_WINDOW: 200000
+    # GUARDIAN_MODEL_WINDOWS: "my-gateway-alias=1m,another-alias=200k"
+    # GUARDIAN_CONTEXT_WARN: 70
+    # GUARDIAN_CONTEXT_HANDOFF: 85
+    # GUARDIAN_CONTEXT_CRITICAL: 90
+    # 自交接与工作空间租约（键语义见 guardian README）
+    # HANDOFF_MAX_BUDGET_USD: off       # 拉起后继会话预算上限（美元），默认不限制；设数字才封顶
+    # HANDOFF_PERMISSION_MODE: acceptEdits
+    # GUARDIAN_LEASE_MODE: remind
+    # GUARDIAN_LEASE_TTL: 30

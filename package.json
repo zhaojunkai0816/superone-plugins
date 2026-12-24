@@ -1,0 +1,29 @@
+{
+  "name": "nexusops-team-plugins-workspace",
+  "private": true,
+  "version": "0.0.0",
+  "description": "团队插件仓开发工具链（eslint / prettier / ruff 的 devDeps 与脚本入口）；不是发布包",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "setup": "bash scripts/setup-repo.sh",
+    "lint": "bash scripts/lint-repo.sh",
+    "lint:js": "eslint \"plugins/**/*.mjs\"",
+    "format": "prettier --write \"plugins/**/*.mjs\"",
+    "format:check": "prettier --check \"plugins/**/*.mjs\"",
+    "test": "bash scripts/test-repo.sh",
+    "test:node": "node --test \"plugins/*/hooks/tests/*.test.mjs\" \"plugins/*/tests/*.test.mjs\"",
+    "verify": "bash scripts/check-repo.sh",
+    "update-plugins": "python3 update-plugins.py",
+    "update-plugins-cli": "python3 update-plugins-cli.py"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.14.0",
+    "eslint-plugin-jsdoc": "^65.4.4",
+    "globals": "^17.14.0",
+    "prettier": "^3.9.10"
+  }
+}

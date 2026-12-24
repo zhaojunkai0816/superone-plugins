@@ -1,0 +1,98 @@
+# project.example.yaml —— 配置载体模板（入库，只放占位符 / 空值，禁真实凭据）
+#
+# 复制为 project.yaml 填团队共享配置（入库）；机器私有值另建 project.local.yaml
+# （同结构，gitignore，读取时深合并覆盖 project.yaml）。
+# 顶层键固定 nexusops，按消费方分节：project / preset / rules / exemptions / knowledge / refactor / autotest_loop / env。
+# 解析统一由 nexusops-plugins CLI 负责（bash hook 不解析 YAML）。
+
+nexusops:
+  # ⓪ 跨插件共享项目信息
+  project:
+    name: ""                      # 项目名；空 = 按 git 仓名推导。autotest-loop / dashboard 等共读
+
+  # ① 规则预设 + nexusops-plugins CLI 运行配置
+  preset: ""                      # 规则预设：预设名（机器级 ~/.nexusops/preset 按名解析，NEXUSOPS_PRESET_HOME 可覆盖）、预设目录（项目内相对路径）或包名；空 / false / 省略 = 不加载技术栈规则；机器私有绝对路径放 project.local.yaml
+  rules:
+    overrides: {}                 # 逐条调档：规则 ID → off / warn / error，如 {java-collection-list-suffix: warn}
+    provenance:
+      enabled: false              # 提交溯源（ADR-20261121）：true 开启 commit-msg 注入 Provenance-Session + post-commit 本地台账
+      tool_env_map: {}            # 工具检测链（可选；缺省内置 Claude Code / Cursor），如 {claude-code: CLAUDE_CODE_SESSION_ID}
+      tool_signature_map: {}      # 宿主未注入 Co-Authored-By 时的兜底署名（工具 → "Name email"），如 {claude-code: "Claude Code noreply@anthropic.com"}
+    lint:
+      scan_paths: []              # 按栈圈定 lint 生效目录，如 {pytest: [autotest], java: [server]}
+    commit:
+      credentials:
+        allow_paths: []           # 凭据豁免路径，如 [docs/references/**]
+    push:
+      protected_branches: []      # 受保护分支，如 [main, master]
+    ac: {}                        # nexusops-autotest ac 覆盖（enabled / requirements / id_pattern / require_layer / layers）；缺省扫 features/**/story-*.md，测试层取同目录 contract.json 的 acs[].test.layer（小写 unit / api / ui / e2e）
+    scenario: {}                  # nexusops-autotest scenario 覆盖（enabled / spec）；缺省扫 features/**/spec.md 的「业务链路覆盖矩阵」节，旧 docs/spec 下 _baseline.md 不再支持
+    css_prefix: ""                # scoped css 类前缀（react R07 校验口径，如 superone）
+
+  # ② 规则豁免：nexusops-plugins CLI 与 nexusops-knowledge docs check 共读同一份
+  exemptions:
+    # 统一豁免（规则 ID + 路径 glob；CLI lint / docs check 各自消费本域规则）。
+    # 例：
+    #   - rule: <规则 ID>
+    #     paths: [plugins/superteam/**]
+    #     reason: 上游同步期间临时放行
+    ignore: []
+    docs:                         # 知识库正文审计候选（superteam:project-knowledge 的 prose-audit）
+      tombstone:
+        exempt_headings: []       # 豁免节标题，如 [来源, 来源与致谢, 迁移说明, 演进史]
+
+  # ③ 知识库：保鲜 / 审计与整理（/superteam:knowledge organize）
+  knowledge:
+    enabled: true
+    notes: []                     # 项目写作引导（text/author），注入生成与整理子代理
+    documents: []                 # 目标文档计划/优先级（title/goal/parent/hints/priority）——覆盖基线，非硬白名单
+    freshness:
+      exclude: []                 # 保鲜检测排除（glob），如 [references/claude/**]
+    audit:
+      exclude: []                 # 审计排除（第三方/vendor 目录），默认并入 freshness.exclude
+      depth_threshold: 0.7        # 深度验收阈值
+    refactor:
+      max_rounds: 2               # 审计→执行→复核迭代上限
+      batch_size: 3               # 并行子代理数
+
+  # ④ refactor 插件项目级配置（scope / commands / baseline 策略；机器私有值本节放 project.local.yaml）
+  refactor: {}
+
+  # ⑤ autotest-loop 覆盖率闭环采集（nexusops-autotest-loop-cli 消费；项目名读 project.name）
+  autotest_loop:
+    enabled: false                # true 才注入采集配置
+    # unit:                       # 单元测试覆盖率
+    #   java:
+    #     exec: target/site/jacoco/jacoco.exec
+    #     classfiles: [target/classes]
+    #   web:
+    #     exec: coverage/coverage-final.json
+    #     source_root: .
+    #   tests: [target/surefire-reports/*.xml]   # JUnit XML / vitest JSON
+    # auto:                       # 自动化测试覆盖率；一次跑测可同时出前后端
+    #   java:
+    #     exec: target/site/jacoco-it/jacoco.exec
+    #     classfiles: [target/classes]
+    #   web:
+    #     exec: coverage-e2e/coverage-final.json
+    #     source_root: .
+    #   tests: [reports/junit.xml]
+
+  # ⑥ 机器私有 KEY→value 展平（hook 用 `eval "$(nexusops-plugins env)"` 读取）
+  env: {}
+    # JAVA_LINT_FAILURE_MODE: open
+    # NEXUSOPS_RULES_BIN: /usr/local/bin/nexusops-plugins
+    # guardian 上下文水位（键语义见 guardian README；窗口按显式配置 → 项目映射/内置表 → [1m]/别名推断 → 1M）
+    # GUARDIAN_CONTEXT_MODE: warn
+    # GUARDIAN_CONTEXT_WINDOW: 200000
+    # GUARDIAN_MODEL_WINDOWS: "my-gateway-alias=1m,another-alias=200k"
+    # GUARDIAN_CONTEXT_WARN: 70
+    # GUARDIAN_CONTEXT_HANDOFF: 85
+    # GUARDIAN_CONTEXT_CRITICAL: 90
+    # 自交接与工作空间租约（键语义见 guardian README）
+    # HANDOFF_MAX_GENERATIONS: 5
+    # HANDOFF_MAX_BUDGET_USD: off       # 单代预算上限（美元），默认不限制；设数字才封顶
+    # HANDOFF_PERMISSION_MODE: acceptEdits
+    # HANDOFF_CLAIM_TTL: 1440
+    # GUARDIAN_LEASE_MODE: remind
+    # GUARDIAN_LEASE_TTL: 30

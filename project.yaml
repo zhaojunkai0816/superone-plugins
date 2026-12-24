@@ -1,0 +1,23 @@
+# project.yaml —— 团队共享配置（入库）；机器私有值另建 project.local.yaml（gitignore，深合并覆盖）。
+# 顶层键 nexusops 分节；载体规范见 .claude/rules/plugin-development.md，schema 见 project.example.yaml。
+# 规则豁免由 nexusops-plugins CLI 与 nexusops-knowledge docs check 读取。
+
+nexusops:
+  # guardian 主工作区写门：本仓直接在 dev 分支修改；需要并行隔离时可在 project.local.yaml 设 deny
+  env:
+    GUARDIAN_MAIN_CHECKOUT_MODE: off
+  # 提交溯源（ADR-20261121）：commit-msg 注入 Provenance-Session + post-commit 写本地台账
+  # .claude/logs/provenance/commits.jsonl；tool_env_map 缺省用内置链（Claude Code / ZCode / Cursor）
+  # tool_signature_map：宿主未注入 Co-Authored-By 时的兜底署名（工具 → "Name <email>"）
+  rules:
+    provenance:
+      enabled: true
+      tool_signature_map:
+        claude-code: "Claude Code <noreply@anthropic.com>"
+  exemptions:
+    # 统一豁免（规则 ID + 路径 glob；CLI lint / docs check 共读）
+    ignore: []
+
+  # ② 机器私有 KEY→value 建议放 project.local.yaml；团队共享默认（failure mode 等）可在此声明：
+  # env:
+  #   JAVA_LINT_FAILURE_MODE: open

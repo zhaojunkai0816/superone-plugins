@@ -1,0 +1,9 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
+  "name": "python",
+  "version": "2.12.0",
+  "description": "Python 服务端（FastAPI）编码规范 skill 集：质量门禁（uv+ruff+mypy strict+docstring 门）/分层架构/接口契约/数据访问/异步/测试/可观测/性能取证。仅覆盖 FastAPI 栈。",
+  "author": {
+    "name": "zhaojunkai"
+  }
+}

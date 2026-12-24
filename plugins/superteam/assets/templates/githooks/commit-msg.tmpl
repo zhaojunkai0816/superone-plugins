@@ -1,0 +1,4 @@
+#!/bin/sh
+# commit-msg：注入 AI 署名与会话 id（Provenance-Session）；nexusops-plugins commit 做署名/身份校验。
+root="$(git rev-parse --show-toplevel)"
+bash "$root/scripts/check-ai-signature.sh" "$1"

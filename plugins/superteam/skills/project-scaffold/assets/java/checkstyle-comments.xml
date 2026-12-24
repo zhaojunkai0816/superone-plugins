@@ -1,0 +1,71 @@
+<?xml version="1.0"?>
+<!DOCTYPE module PUBLIC
+        "-//Checkstyle//DTD Checkstyle Configuration 1.3//EN"
+        "https://checkstyle.org/dtds/configuration_1_3.dtd">
+<module name="Checker">
+    <property name="charset" value="UTF-8"/>
+    <property name="fileExtensions" value="java"/>
+
+    <module name="TreeWalker">
+        <!-- C1 类型声明必须有 Javadoc（不要求 @author / @date） -->
+        <module name="MissingJavadocType">
+            <property name="scope" value="package"/>
+        </module>
+
+        <!-- C2 public 方法与构造器要有 Javadoc -->
+        <module name="MissingJavadocMethod">
+            <property name="scope" value="public"/>
+            <property name="allowedAnnotations" value="Override,Test,Before,After,BeforeClass,AfterClass,BeforeEach,AfterEach,BeforeAll,AfterAll,ParameterizedTest,RepeatedTest"/>
+        </module>
+
+        <!-- C2 豁免 trivial accessor：get/is 无参、set 单参 -->
+        <module name="SuppressionXpathSingleFilter">
+            <property name="checks" value="MissingJavadocMethod"/>
+            <property name="query" value="(//METHOD_DEF[(starts-with(./IDENT/@text, 'get') or starts-with(./IDENT/@text, 'is')) and count(./PARAMETERS//PARAMETER_DEF) = 0]) | (//METHOD_DEF[starts-with(./IDENT/@text, 'set') and count(./PARAMETERS//PARAMETER_DEF) = 1])"/>
+        </module>
+
+        <!-- C10 @param / @return 按需写，缺标签放行；写了须参数名对齐、描述非空 -->
+        <!-- C11 方法体显式 throw 的异常（含 unchecked）必须有 @throws，描述触发条件 -->
+        <module name="JavadocMethod">
+            <property name="accessModifiers" value="public,protected"/>
+            <property name="allowMissingParamTags" value="true"/>
+            <property name="allowMissingReturnTag" value="true"/>
+            <property name="validateThrows" value="true"/>
+        </module>
+
+        <!-- C3 public 字段必须有 Javadoc -->
+        <module name="JavadocVariable">
+            <property name="accessModifiers" value="public"/>
+        </module>
+
+        <!-- C5 禁单行 Javadoc -->
+        <module name="SingleLineJavadoc"/>
+        <module name="RegexpSinglelineJava">
+            <property name="format" value="^\s*/\*\*.*\*/\s*$"/>
+            <property name="message" value="单行 javadoc 违规：javadoc 一律多行（/** 与 */ 各占一行）。"/>
+            <property name="ignoreComments" value="false"/>
+        </module>
+
+        <!-- C6 禁行尾注释 -->
+        <module name="TrailingComment"/>
+
+        <!-- C7-C9 摘句成句、标签前空行、标签描述非空 -->
+        <module name="SummaryJavadoc">
+            <property name="period" value="。"/>
+        </module>
+        <module name="RequireEmptyLineBeforeBlockTagGroup"/>
+        <module name="NonEmptyAtclauseDescription"/>
+
+        <!-- C12 禁空注释与裸 TODO/FIXME/XXX -->
+        <module name="RegexpSinglelineJava">
+            <property name="format" value="^\s*(//\s*|/\*\s*\*/\s*)$"/>
+            <property name="message" value="空注释违规：删除空注释，或补一句 WHY（约束 / 来源 / 取舍）。"/>
+            <property name="ignoreComments" value="false"/>
+        </module>
+        <module name="RegexpSinglelineJava">
+            <property name="format" value="^\s*//\s*(TODO|FIXME|XXX)\s*$"/>
+            <property name="message" value="占位注释违规：TODO/FIXME/XXX 后写清待办内容，否则删除。"/>
+            <property name="ignoreComments" value="false"/>
+        </module>
+    </module>
+</module>

@@ -1,0 +1,76 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/scripts/nexusops-host.sh\" doctor pytest profile-pytest.json Pytest",
+            "timeout": 10,
+            "shell": "bash",
+            "onFailure": "continue",
+            "statusMessage": "检查 autotest 检查工具是否可用"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write|NotebookEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/scripts/nexusops-host.sh\" lint pytest autotest py profile-pytest.json post",
+            "timeout": 15,
+            "shell": "bash",
+            "onFailure": "continue",
+            "statusMessage": "检查代码是否符合 pytest 规范"
+          },
+          {
+            "type": "command",
+            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/scripts/nexusops-host.sh\" lint playwright autotest ts,tsx,js,jsx,mjs,cjs profile-playwright.json post",
+            "timeout": 15,
+            "shell": "bash",
+            "onFailure": "continue",
+            "statusMessage": "检查代码是否符合 playwright 规范"
+          }
+        ]
+      },
+      {
+        "matcher": "Bash|PowerShell",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/scripts/test-signal.sh\"",
+            "timeout": 10,
+            "shell": "bash",
+            "onFailure": "continue",
+            "statusMessage": "解析测试结果"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/scripts/nexusops-host.sh\" lint pytest autotest py profile-pytest.json stop",
+            "timeout": 30,
+            "shell": "bash",
+            "onFailure": "continue",
+            "statusMessage": "复查改动是否符合 pytest 规范"
+          },
+          {
+            "type": "command",
+            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/scripts/nexusops-host.sh\" lint playwright autotest ts,tsx,js,jsx,mjs,cjs profile-playwright.json stop",
+            "timeout": 30,
+            "shell": "bash",
+            "onFailure": "continue",
+            "statusMessage": "复查改动是否符合 playwright 规范"
+          }
+        ]
+      }
+    ]
+  }
+}

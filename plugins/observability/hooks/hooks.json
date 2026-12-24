@@ -1,0 +1,106 @@
+{
+  "description": "跨项目观测采集：全事件快照、模式提炼与进程内补采，写全局 ~/.nexusops/observation 台账",
+  "modules": ["./register.ts"],
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "async": true,
+            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/scripts/obs-hook.sh\" capture",
+            "timeout": 10,
+            "shell": "bash",
+            "onFailure": "continue"
+          },
+          {
+            "type": "command",
+            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/scripts/observability-hook.sh\" obs-doctor.mjs",
+            "timeout": 10,
+            "shell": "bash",
+            "onFailure": "continue"
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "async": true,
+            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/scripts/obs-hook.sh\" capture",
+            "timeout": 10,
+            "shell": "bash",
+            "onFailure": "continue"
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Skill|Agent|Task",
+        "hooks": [
+          {
+            "type": "command",
+            "async": true,
+            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/scripts/obs-hook.sh\" capture",
+            "timeout": 10,
+            "shell": "bash",
+            "onFailure": "continue"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "async": true,
+            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/scripts/obs-hook.sh\" capture",
+            "timeout": 10,
+            "shell": "bash",
+            "onFailure": "continue"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "async": true,
+            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/scripts/obs-hook.sh\" capture",
+            "timeout": 10,
+            "shell": "bash",
+            "onFailure": "continue"
+          },
+          {
+            "type": "command",
+            "async": true,
+            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/scripts/obs-distill.sh\"",
+            "timeout": 60,
+            "shell": "bash",
+            "onFailure": "continue"
+          }
+        ]
+      }
+    ],
+    "PreCompact": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "async": true,
+            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/scripts/obs-hook.sh\" capture",
+            "timeout": 10,
+            "shell": "bash",
+            "onFailure": "continue"
+          }
+        ]
+      }
+    ]
+  }
+}

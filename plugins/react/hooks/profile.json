@@ -1,0 +1,14 @@
+{
+  "label": "React",
+  "failureEnv": "REACT_LINT_FAILURE_MODE",
+  "companion": {
+    "impl": ["\\.(ts|tsx|js|jsx|mjs|cjs)$"],
+    "test": ["(^|/)(__tests__|tests?)/", "\\.(test|spec)\\.[jt]sx?$"],
+    "nonImpl": [
+      "\\.d\\.ts$",
+      "\\.(config|setup)\\.[jt]sx?$",
+      "(^|/)(dist|build|node_modules|coverage)/"
+    ],
+    "hint": "提醒：这次改了实现代码，还没有对应的测试。建议先补测试再继续（先看到失败，再让它通过）；纯配置/文档改动可忽略。"
+  }
+}

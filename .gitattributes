@@ -1,0 +1,5 @@
+# Windows 检出走 Git Bash，CRLF 会破坏 shebang / 解释器解析
+*.sh text eol=lf
+*.py text eol=lf
+*.mjs text eol=lf
+.githooks/* text eol=lf

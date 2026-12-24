@@ -1,0 +1,18 @@
+<?xml version="1.0"?>
+<!DOCTYPE suppressions PUBLIC
+        "-//Checkstyle//DTD SuppressionFilter Configuration 1.2//EN"
+        "https://checkstyle.org/dtds/suppressions_1_2.dtd">
+<!--
+  测试源码注释门分级豁免。
+
+  豁免（src/test/java，仪式项）：
+    JavadocMethod C10 @param/@return——参数化测试与测试 helper 被逼写标签噪声
+  仍查：
+    C1   测试类一段类级 Javadoc 说明「这套测什么域」
+    C2   测试生命周期注解方法经 allowedAnnotations 豁免；
+         私有 helper / fixture 不强制
+    C5-C9 格式纪律（多行 Javadoc、禁行尾注释、成句、标签规范）
+-->
+<suppressions>
+    <suppress checks="JavadocMethod" files="src[\\/]test[\\/]java[\\/]"/>
+</suppressions>

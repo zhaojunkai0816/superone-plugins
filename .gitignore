@@ -1,0 +1,42 @@
+.DS_Store
+*.tmp
+*.swp
+*~
+
+# 本地私有配置（模板 project.example.yaml 入库）
+.claude/settings.json
+.claude/settings.local.json
+project.local.yaml
+project.local
+*.local
+.mcp.json
+.claude/*.yaml
+.claude/.env
+.trae
+
+# Python / Node 产物
+__pycache__/
+*.pyc
+node_modules
+plugins/lucide-icons/skills/lucide-icons/cache/
+
+# marketplace 调试缓存与 eval 产物
+.plugins-cache.json
+external_
+# 本地数据（报告 / worktree / 日志 / 交接 / 过程产物 / 记忆）
+.claude/reports/
+.claude/worktrees/
+.claude/hook-status/
+**/.claude/logs/
+# worktree 里 .claude/logs 是指向主检出的符号链接，目录模式不匹配它
+.claude/logs
+.claude/handoff/
+.claude/todo/
+.claude/plans/
+.claude/specs/
+MEMORY.md
+.claude/memory/
+.zcode/agent-memory/
+.claude/eval/
+scripts/.claude/logs/
+docs/references/

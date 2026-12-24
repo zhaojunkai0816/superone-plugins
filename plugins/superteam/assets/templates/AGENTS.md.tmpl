@@ -1,0 +1,135 @@
+# <项目名>
+
+> 本文件只放地图与入口：项目是什么、东西在哪、怎么跑、去哪查细则。操作步骤、机制口径、红线反例在各自单一出处维护，本文件不复述。
+
+<一句话项目定位。例：售后挽回系统，承载……业务。>
+
+## 技术栈
+
+- 后端：<语言/框架/版本，按项目实际。例 Java 17 + Spring Boot 3.x + MyBatis-Plus>
+- 前端：<框架/版本。例 React 19 + antd v6 + Tailwind v4>
+- 数据层：<DB/缓存/MQ。例 PostgreSQL + Redis + RocketMQ>
+- 部署：<容器/compose/k8s。例 deploy-compose-dev.sh 全栈>
+
+## 业务领域
+
+<一句话核心业务概念/术语，让 AI 理解业务语境而非只懂技术栈。例：挽回=流失用户召回；触达=外发消息；权益=用户在作用域内的可操作范围。>
+
+## 目录结构
+
+<项目根关键目录 + 一句话用途。只列 AI 不知道会写错的，不面面俱到。>
+
+- `src/main/java/...` —— 后端，DDD 四层 web/biz/domain/infra
+- `frontend/` —— 前端
+- `deploy/` —— 部署脚本
+- `docs/` —— 项目知识库（详见 docs/README.md 知识地图；子目录按需创建）。
+
+## 关键编码约定（AI 不知道就会写错的，放这；写不够好的放 docs/）
+
+- <例：业务枚举必须 code+label，禁裸 name()>
+- <例：Snowflake ID 序列化为 String>
+- <例：注释禁单行 javadoc>
+
+> 项目红线在 `.claude/rules/known-bad-patterns.md`（自动加载）；无则删本行。
+
+## MCP Tools: code-review-graph
+
+> Structural exploration: load deferred CRG MCP tools with `ToolSearch` first, pass `repo_root` explicitly; if CRG is unavailable, fall back to Grep/Read and state why.
+
+**This project has a knowledge graph. Start with the code-review-graph
+MCP tools to narrow scope, then read the source.** The graph is cheaper than scanning files and
+gives you structural context (callers, dependents, test coverage) that file search cannot.
+
+### When to use graph tools FIRST
+
+- **Exploring code**: `semantic_search_nodes_tool(include_source=True, expand_neighbors=True)`
+- **Understanding impact**: `get_impact_radius_tool` instead of manually tracing imports
+- **Code review**: `detect_changes_tool` + `get_review_context_tool` instead of reading entire files
+- **Finding relationships**: `query_graph_tool` with callers_of/callees_of/imports_of/tests_for
+- **Architecture questions**: `get_architecture_overview_tool` + `list_communities_tool`
+
+### Verify in the source
+
+- Answer from `include_source=True, expand_neighbors=True`; read a file only if truncated.
+- Do not change code from graph output alone: for any non-trivial change,
+  read the implementation and the relevant tests before concluding.
+- Verify the exact source when touching behavior, database logic, migrations, retries, fallbacks,
+  recovery, or compatibility code.
+- When the graph and the source disagree, the source wins. The graph may be stale.
+- An empty graph result can mean "not indexed" or "not statically visible", not "does not exist".
+
+### Key Tools
+
+| Tool | Use when |
+| ------ | ---------- |
+| `detect_changes_tool` | Reviewing code changes — gives risk-scored analysis |
+| `get_review_context_tool` | Need source snippets for review — token-efficient |
+| `get_impact_radius_tool` | Understanding blast radius of a change |
+| `get_affected_flows_tool` | Finding which execution paths are impacted |
+| `query_graph_tool` | Tracing callers, callees, imports, tests, dependencies |
+| `semantic_search_nodes_tool` | Finding functions/classes by name or keyword |
+| `get_architecture_overview_tool` | Understanding high-level codebase structure |
+| `refactor_tool` | Planning renames, finding dead code |
+
+### Workflow
+
+1. The graph auto-updates on file changes (via hooks).
+2. Use `detect_changes_tool` for code review.
+3. Use `get_affected_flows_tool` to understand impact.
+4. Use `query_graph_tool` pattern="tests_for" to check coverage.
+
+## 本地开发
+
+> 常用操作一律走项目脚本入口（`scripts/`、`deploy/` 或项目既有脚本），本段只写入口，不写裸命令。缺脚本的常用操作先补薄脚本，再写入口。
+
+- 起服务：<脚本入口。例 `bash scripts/dev.sh` / `bash deploy/deploy.sh`>
+- 构建：<脚本入口。例 `bash scripts/build.sh`>
+- 检查：<脚本入口。例 `bash scripts/check.sh`>
+- 测试：<脚本入口。例 `bash scripts/test.sh`>
+- 部署预发：<脚本入口。例 `bash deploy/deploy.sh`>
+- 环境预装与一键体检：运行 `/project-workspace`（缺工具按提示安装，不静默跳过）
+
+## 工作树隔离（未提交改动与本任务文件重叠时）
+
+- 开工前用 `git diff --cached --name-only`（暂存）+ `git diff --name-only`（未暂存已跟踪）取未提交文件，与本次计划改动的文件比对；未跟踪文件不算。无重叠照常在主工作区做。
+- 有重叠：从当前分支最新提交新建 git worktree，分支名 `session-<会话前8位>-<任务短名>`（会话前 8 位取 `nexusops-host session-id`；Claude Code 用 EnterWorktree，项目 `.claude/settings.json` 设 `"worktree": { "baseRef": "head" }`；其他工具 `git worktree add <路径> -b session-<会话前8位>-<任务短名> <当前分支>`），建树后跑项目补齐脚本（若有，如 `scripts/worktree-setup.sh`）；改动/验证/提交都在工作树分支；主工作区的未提交改动不 `git add`、不提交、不覆盖。
+- 合回按 `superteam:worktree-integration`：先 `--check` 看事实，再选 `--ff` 或 `--merge`。分支基于当前集成分支用快进；落后、需要任务边界或已共享用 merge；有按哈希记录的溯源台账时不用 rebase / squash，除非能对账。合回后确认干净，移除 worktree 与分支。
+- 被挡或稍后合：在 `.claude/todo/<当天日期>-merge-pending.md` 记一行（分支 / 目标分支 / 合并命令 / 日期）；开工先扫 merge-pending 与 `git branch --list 'session-*'`。合并冲突按 skill 协议处理，停下报告，不擅自 stash、不覆盖未提交改动。
+
+## 提交规范（全局，任何 AI 执行）
+
+- 提交信息中文 + conventional-commits（`feat` / `fix` / `docs` / `chore`）。
+- AI 署名与会话 id 自动注入，不剥除。
+
+## 禁止事项（红线）
+
+> 只写本项目特有的红线；通用红线（commit / 协作 / workflow）不在此重复。
+
+- <例：禁 hutool，字符串走 commons-lang3>
+- <例：禁手写防御性校验，用 base-validation 注解>
+
+## 上下文分层（本文件与 rules / docs 的边界）
+
+- 本文件是地图：布局、入口、不可推导的事实；机制约束在 `.claude/rules/`，why 与长尾在 `docs/`。
+- 同一事实在同一加载域只留一份；本文件与 rules 之间只写指针，不复述条文。
+- 执行 skill 需要项目规范时只写 canonical 条件句，不抄 rules 条目、不描述加载过程。
+- 场景规则可用 `paths` 条件加载；提交 / 凭据 / 发版 / 安全保持常驻。
+
+## 上下文保鲜（本文件与 docs/ 的维护纪律）
+
+- **过时即删**：内容与现状不符直接删/改，不保留「已知过时」的段落挂置。
+- **禁墓碑句**：删/迁对象时引用句一并删光，不写「已退役 / 已删除 / 已迁移 /（原 X）」式变更史注记——记得旧状态的人有 git，不记得的人只被墓碑困惑。判据：删掉该句后本文档仍完整描述现状 → 它是墓碑，直接删。
+- 演进史只进三个 append-only 的家：git 提交、`docs/decisions/` ADR、docs 文末状态段。
+- 外部世界的弃用知识（框架/语言/标准的弃用事实，如「Jackson 2.x 已废弃某 API」）是专家内容，照常保留——墓碑句禁令只管本仓自身的演进史。
+
+## 记忆（本地）
+
+- 索引 `MEMORY.md` + 正文 `.claude/memory/<name>.md`（一条一事实，frontmatter: `name` / `description` / `metadata.type`），两者 gitignore，不跟 repo 走、不团队共享、跨机器不同步。
+- 新建 / 校验走 `nexusops-knowledge memory new --slug <kebab> --description <摘要> --type <类型>` / `memory check`；骨架与索引由 CLI 维护，不手写。
+- 团队级知识不进 memory：按知识库准入三判据落 `docs/` 或项目规则（rules）；memory 只记个人工作态、时序细节与待续事项。
+- 过时即删，不保留「已知错误」的旧记忆；引用 `file:line` 前先核对当前代码。
+
+## AI 能力边界（让 AI 知道它能干什么）
+
+- 可部署：通过 <CLI 工具名> 提交发布
+- 可端到端验证：<协议桥/网关入口，若有>

@@ -1,0 +1,63 @@
+# --- 质量度量 ---
+.metrics/
+
+# --- 机器私有配置（不入库） ---
+project.local.yaml
+project.local
+*.local
+*.local.yaml
+!*.example
+.mcp.json
+
+# --- 本地记忆（个人工作态，不团队共享） ---
+MEMORY.md
+.claude/memory/
+
+# --- Java ---
+target/
+*.class
+*.jar
+!.maven/wrapper/maven-wrapper.jar
+.mvn/timing.properties
+dependency-reduced-pom.xml
+
+# --- Node / 前端 ---
+node_modules/
+dist/
+dist-ssr/
+coverage/
+reports/
+.stryker-tmp/
+
+# --- Python ---
+.coverage
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.venv/
+allure-results/
+allure-report/
+*.log
+
+# --- 环境变量 ---
+.env
+.env.*
+!.env.example
+
+# --- IDE ---
+.idea/
+*.iml
+.vscode/
+
+# --- 交付证据（本地留档，不入库） ---
+.claude/delivery/**/attachments/
+
+# --- 过程状态（todo / 日志 / 工作树 / 交接不入库） ---
+.claude/todo/
+.claude/logs/
+.claude/worktrees/
+.claude/handoff/
+.autotest-loop/
+.ac-mutation/
+.playwright-cli/
+.DS_Store

@@ -1,0 +1,60 @@
+#!/usr/bin/env bash
+# post-commit —— 提交后做两件事：记录提交溯源台账、转发 CRG 的图谱更新；任何失败都静默 exit 0
+# 为什么转发：core.hooksPath 指向 .githooks 后，git 不再执行 .git/hooks/post-commit，CRG 装在那里的更新脚本要手动调
+# 配置开关由 provenance.mjs 读取（bash 不解析 YAML），无输出即未启用
+set -uo pipefail
+
+bin="${NEXUSOPS_RULES_BIN:-nexusops-plugins}"
+if command -v "$bin" >/dev/null 2>&1; then
+  detect="$(node plugins/superteam/assets/scripts/provenance.mjs detect 2>/dev/null)" || detect=""
+  if [ -n "$detect" ]; then
+    python_bin=""
+    for candidate in python3 python py; do
+      if command -v "$candidate" >/dev/null 2>&1 && "$candidate" --version >/dev/null 2>&1; then
+        python_bin="$candidate"
+        break
+      fi
+    done
+    if [ -n "$python_bin" ]; then
+      NEXUSOPS_PROVENANCE_DETECT="$detect" "$python_bin" - << 'PYEOF' || true
+import json
+import os
+import subprocess
+import sys
+from pathlib import Path
+
+detect = os.environ.get("NEXUSOPS_PROVENANCE_DETECT", "")
+fields = dict(item.split("=", 1) for item in detect.split() if "=" in item)
+
+def run(args: list[str]) -> str:
+    return subprocess.run(args, capture_output=True, text=True).stdout.strip()
+
+top = run(["git", "rev-parse", "--show-toplevel"])
+if not top:
+    sys.exit(0)
+
+log_root = os.environ.get("GUARDIAN_LOG_DIR") or str(Path(top) / ".claude" / "logs")
+target = Path(log_root) / "provenance" / "commits.jsonl"
+target.parent.mkdir(parents=True, exist_ok=True)
+row = {
+    "schema_version": 1,
+    "commit_hash": run(["git", "log", "-1", "--format=%H"]),
+    "commit_time": run(["git", "log", "-1", "--format=%cI"]),
+    "repository": Path(top).name,
+    "branch": run(["git", "rev-parse", "--abbrev-ref", "HEAD"]),
+    "author": run(["git", "log", "-1", "--format=%an"]),
+    "tool": fields.get("tool", "human"),
+    "session_id": fields.get("session_id"),
+}
+with target.open("a", encoding="utf-8") as handle:
+    handle.write(json.dumps(row, ensure_ascii=False) + "\n")
+PYEOF
+    fi
+  fi
+fi
+
+# ② 转发 CRG 图谱更新（.git/hooks/post-commit，setup 装了才存在）
+if [ -x ".git/hooks/post-commit" ]; then
+  bash .git/hooks/post-commit >/dev/null 2>&1 || true
+fi
+exit 0

@@ -1,0 +1,27 @@
+repos:
+  # 通用钩子（基础检查）
+  - repo: https://gitee.com/nexusops/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: trailing-whitespace
+      - id: end-of-file-fixer
+      - id: check-yaml
+      - id: check-json
+      - id: check-merge-conflict
+      - id: detect-private-key
+  # ruff - 格式 + lint + import 排序
+  - repo: https://gitee.com/nexusops/ruff-pre-commit
+    rev: v0.17.4   # 必须与 dev 组 ruff 版本一致
+    hooks:
+      - id: ruff
+        args: [--fix]
+      - id: ruff-format
+  # rev-pin 同版本机检（漂移即拦提交）
+  - repo: local
+    hooks:
+      - id: ruff-pin-sync
+        name: ruff rev 与 pyproject ruff pin 同版本
+        entry: uv run python scripts/check_ruff_pin.py
+        language: system
+        files: ^(pyproject\.toml|\.pre-commit-config\.yaml)$
+        pass_filenames: false

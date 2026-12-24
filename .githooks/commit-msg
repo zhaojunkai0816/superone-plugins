@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+# commit-msg —— 提交署名校验（硬门，CLI 缺失即拦）+ Provenance-Session 注入（失败静默）
+set -uo pipefail
+
+die() {
+  echo "[FAIL] $*" >&2
+  exit 1
+}
+
+msg_file="${1:?用法: commit-msg <commit-msg 文件>}"
+bin="${NEXUSOPS_RULES_BIN:-nexusops-plugins}"
+command -v "$bin" >/dev/null 2>&1 ||
+  die "nexusops CLI 未安装，提交检查无法执行——必须先装：npm install -g @nexusops/plugins-cli（或设 NEXUSOPS_RULES_BIN），跑 scripts/setup-repo.sh 检查环境"
+"$bin" commit --message-file "$msg_file" || exit 1
+root="$(git rev-parse --show-toplevel 2>/dev/null || pwd)"
+provenance_script="$root/plugins/superteam/assets/scripts/provenance.mjs"
+if [ -f "$provenance_script" ]; then
+  node "$provenance_script" append --message-file "$msg_file" >/dev/null 2>&1 || true
+fi
+exit 0

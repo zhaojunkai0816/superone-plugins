@@ -1,0 +1,9 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
+  "name": "dashboard",
+  "version": "0.2.2",
+  "description": "项目驾驶舱入口：/dashboard 启动并打开 NexusOps 驾驶舱网页（总览、会话与子代理 Skill、覆盖率、Hooks 门禁流水、观测台账），服务随会话退出；依赖 nexusops-dashboard 命令",
+  "author": {
+    "name": "zhaojunkai"
+  }
+}

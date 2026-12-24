@@ -1,0 +1,9 @@
+{
+  "label": "Java",
+  "failureEnv": "JAVA_LINT_FAILURE_MODE",
+  "companion": {
+    "impl": ["\\.java$"],
+    "test": ["(^|/)src/test/", "Test\\.java$", "Tests\\.java$"],
+    "hint": "提醒：这次改了实现代码，还没有对应的测试。建议先补测试再继续（先看到失败，再让它通过）；纯配置/文档改动可忽略。"
+  }
+}

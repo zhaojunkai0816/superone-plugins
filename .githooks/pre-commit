@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+# pre-commit —— 提交硬门：nexusops-plugins commit + lint-repo.sh（工具缺失直接拦，不降级）
+set -uo pipefail
+
+die() {
+  echo "[FAIL] $*" >&2
+  exit 1
+}
+
+bin="${NEXUSOPS_RULES_BIN:-nexusops-plugins}"
+command -v "$bin" >/dev/null 2>&1 ||
+  die "nexusops-plugins CLI 未安装，提交门禁无法执行——必须先装：安装团队 CLI nexusops-plugins（或设 NEXUSOPS_RULES_BIN 指向可执行文件），跑 scripts/setup-repo.sh 检查环境"
+"$bin" commit || exit 1
+
+root="$(git rev-parse --show-toplevel)"
+
+# ② L2 工具链：eslint + prettier --check + ruff（工具缺失/格式漂移均拦）；--staged 只查本次暂存 .mjs
+bash "$root/scripts/lint-repo.sh" --staged || exit 1

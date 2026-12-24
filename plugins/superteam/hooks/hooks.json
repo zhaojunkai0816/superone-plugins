@@ -1,0 +1,118 @@
+{
+  "description": "superteam 环境与记忆保鲜体检、过期占位清理、交付与提交守卫",
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "async": true,
+            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/scripts/superteam-hook.sh\" prune-gitkeep.mjs",
+            "timeout": 10,
+            "shell": "bash",
+            "onFailure": "continue"
+          },
+          {
+            "type": "command",
+            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/scripts/superteam-hook.sh\" --env doctor-env.mjs",
+            "timeout": 10,
+            "shell": "bash",
+            "onFailure": "continue",
+            "statusMessage": "检查运行环境是否就绪"
+          },
+          {
+            "type": "command",
+            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/scripts/superteam-hook.sh\" memory-fresh.mjs",
+            "timeout": 10,
+            "shell": "bash",
+            "onFailure": "continue",
+            "statusMessage": "检查记忆和文档是否过期"
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/scripts/nexusops-host.sh\" doctor-bin 提交规范 提交规范与 AI 署名检查",
+            "timeout": 10,
+            "shell": "bash",
+            "onFailure": "continue",
+            "statusMessage": "检查审查工具是否可用"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write|NotebookEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/scripts/delivery-guard.sh\" file",
+            "timeout": 10,
+            "shell": "bash",
+            "onFailure": "continue",
+            "statusMessage": "检查交付卡格式是否完整"
+          }
+        ]
+      },
+      {
+        "matcher": "Bash|PowerShell",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/scripts/delivery-guard.sh\" commit",
+            "timeout": 15,
+            "shell": "bash",
+            "onFailure": "continue",
+            "statusMessage": "核对交付卡与文档的引用方向"
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Agent|Task",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/scripts/dispatch-guard.sh\"",
+            "timeout": 10,
+            "shell": "bash",
+            "onFailure": "continue",
+            "statusMessage": "检查派工内容是否完整"
+          }
+        ]
+      },
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "if": "Bash(git *)",
+            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/scripts/nexusops-host.sh\" commit profile-commit.json commit-,signature- 0 superteam",
+            "timeout": 30,
+            "shell": "bash",
+            "onFailure": "continue",
+            "statusMessage": "检查提交是否符合团队规范"
+          }
+        ]
+      },
+      {
+        "matcher": "PowerShell",
+        "hooks": [
+          {
+            "type": "command",
+            "if": "PowerShell(git *)",
+            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/scripts/nexusops-host.sh\" commit profile-commit.json commit-,signature- 0 superteam",
+            "timeout": 30,
+            "shell": "bash",
+            "onFailure": "continue",
+            "statusMessage": "检查提交是否符合团队规范"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
+  "name": "react",
+  "version": "1.23.0",
+  "description": "React 前端编码规范 skill + PostToolUse lint hook：编码方法论（目录组织 / 组件库选型默认 shadcn/ui / 状态管理 / 复杂交互组件 / 就近 API / 分批编码与 Gate）+ 注释门（eslint-plugin-jsdoc）。框架级通用，项目特化靠 agent Grep 现状",
+  "author": {
+    "name": "zhaojunkai"
+  }
+}

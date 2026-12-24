@@ -1,0 +1,4 @@
+{
+  "label": "提交规范",
+  "failureEnv": "AGILE_DEV_DEBT_GATE_FAILURE_MODE"
+}
