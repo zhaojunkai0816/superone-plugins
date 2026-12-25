@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
+  "name": "project",
+  "version": "1.0.0",
+  "description": "项目管理：标准项目初始化与 AI 上下文建设（new / init / sync / migrate）、技术栈脚手架与版本基线、协作契约、版本规范、观测与自改进闭环、提交纪律与工程体检 hook",
+  "dependencies": [
+    "docs",
+    "worktree",
+    "autotest",
+    "code-quality",
+    "devops",
+    {
+      "name": "ui",
+      "marketplace": "nexusops-plugins"
+    },
+    {
+      "name": "architecture",
+      "marketplace": "nexusops-plugins"
+    },
+    {
+      "name": "diagramming",
+      "marketplace": "nexusops-plugins"
+    }
+  ],
+  "author": {
+    "name": "zhaojunkai"
+  }
+}

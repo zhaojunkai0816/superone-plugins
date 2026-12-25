@@ -1,0 +1,93 @@
+---
+description: 项目工作空间初始化（手动触发）——新成员 clone 后跑一次：读取项目基线、检查本机环境、安装项目依赖与 git hooks、按启用清单补齐插件，最后复核就绪状态。不建代码骨架、不写业务代码。
+argument-hint: '<可选：一段说明，如「只体检不安装」；缺省按完整初始化执行>'
+allowed-tools: Bash, Read, Grep, Glob, TodoWrite, AskUserQuestion
+---
+
+# /project-workspace — 项目工作空间初始化
+
+本命令把新成员的本机工作空间一次准备好：环境、依赖、git hooks、插件。工程骨架归 `/project:new`，日常开发入口见 `AGENTS.md` 的「本地开发」。
+
+开工用 TodoWrite 建清单：读基线 → 体检 → 安装缺失 → 装依赖 → 补插件 → 装 hooks → 复核。安装动作先说明要装什么、影响哪些检查，用户确认后再执行；用户说「只体检」时只跑体检与复核。缺失项如实记「跳过」，不静默当通过。
+
+## 1. 读项目基线
+
+| 项 | 来源 |
+| --- | --- |
+| 技术栈与版本 | `<构建文件，如 pom.xml / package.json / pyproject.toml / go.mod>` |
+| 依赖服务 | `<compose 文件 / deploy 目录>` |
+| 已启用插件 | `.claude/settings.json` 的 `enabledPlugins` |
+| 机器私有值 | `project.local.yaml`；缺失时按 `project.example.yaml` 补，不进 git |
+
+<项目特有的路径、服务、版本说明；扫不到写「未发现」，不臆造>
+
+## 2. 环境体检
+
+首选 CLI 体检（CLI 不可用时走第 3 步逐项检查）：
+
+```bash
+nexusops-insight doctor env --bin <工具清单，逗号分隔>
+nexusops-insight metrics doctor   # 用到质量硬门时
+```
+
+覆盖率闭环项目（启用 autotest 插件并做补测）加查：
+
+```bash
+command -v nexusops-autotest-loop-cli   # 缺失：npm i -g @nexusops/plugins-autotest-loop（JRE 8+）
+```
+
+## 3. 能力清单与安装
+
+只列本项目实际用到的能力，不套全家桶。逐项检查，缺失时给出安装命令：
+
+| 能力 | 检查 | 安装 |
+| --- | --- | --- |
+| <能力名> | `command -v <tool>` | `<安装命令>` |
+
+用户不装时记「跳过」并说明影响；不伪造结果。
+
+启用规则预设（`project.local.yaml` 或 `project.yaml` 声明了 `nexusops.preset`）时：
+
+```bash
+nexusops-plugins config nexusops.preset
+nexusops-plugins list -f json
+```
+
+- 预设加载失败：取团队预设包解包到机器级 `~/.nexusops/preset`（单套扁平，`preset.json` 在目录根），`project.yaml` 写预设名 `nexusops.preset: nexusops`；一次解包多项目复用。
+- 能加载出栈规则才算就绪；加载失败如实报，不删配置降级（CLI 对已声明但加载失败 fail-closed）。
+
+## 4. 项目依赖
+
+按项目实际执行其一或多项：
+
+```bash
+<npm ci / pnpm install>        # Node
+<uv sync>                      # Python
+<mvn -q dependency:resolve>    # Maven
+<go mod download>              # Go
+```
+
+## 5. 插件补齐
+
+`.claude/settings.json` 的 `enabledPlugins` 中为 `true` 的插件，本机未安装时补装：
+
+```bash
+claude plugin install <插件名>@<所属市场> --scope project
+```
+
+插件 ID 按所属市场：团队插件（agile / project / docs / worktree / refactor / guardian / observability / dashboard）用 `@nexusops-team-plugins`，通用插件用 `@nexusops-plugins`。已安装跳过。插件启用是项目级声明，队友全新机器仍需在本机装一次。
+
+## 6. git hooks
+
+仓库含 `.githooks/` 时挂载：
+
+```bash
+git config core.hooksPath .githooks
+```
+
+## 7. 收尾复核
+
+- 重跑第 2 步体检，报告「已就绪」或「仍缺 N 项」。
+- 仍缺项逐项给安装命令与影响（哪些检查会跳过）。
+- 网络受限：GitHub 用镜像前缀（如 `https://ghfast.top/`），pip / npm 用团队镜像源。
+- 提示：插件、MCP、hook 变更后重启 Claude Code 生效。

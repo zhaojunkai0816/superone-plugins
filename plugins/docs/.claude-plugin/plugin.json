@@ -1,0 +1,9 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
+  "name": "docs",
+  "version": "1.0.0",
+  "description": "文档与知识库治理：知识库建设与整理（结构、写法、保鲜审计）、/docs:knowledge 的 audit / organize / curate 生命周期治理、知识文档审查与只读起草、prose 审查候选与记忆保鲜 hook",
+  "author": {
+    "name": "zhaojunkai"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
+  "name": "worktree",
+  "version": "1.0.0",
+  "description": "Worktree 生命周期与集成协议：派生、同步、合回、冲突解决与清理；worktree-integration skill 与合并入口脚本",
+  "author": {
+    "name": "zhaojunkai"
+  }
+}

@@ -1433,7 +1433,7 @@ test('子代理水位：60% 注入收敛提醒一次，回落 >10 点后重置',
   const first = runHook(
     GUARD,
     ['subguard'],
-    subagentToolPayload(files, 'abc123', 'superteam:dev', 'Read'),
+    subagentToolPayload(files, 'abc123', 'agile:dev', 'Read'),
     env,
   )
   const out = JSON.parse(first.stdout)
@@ -1445,18 +1445,18 @@ test('子代理水位：60% 注入收敛提醒一次，回落 >10 点后重置',
   const again = runHook(
     GUARD,
     ['subguard'],
-    subagentToolPayload(files, 'abc123', 'superteam:dev', 'Read'),
+    subagentToolPayload(files, 'abc123', 'agile:dev', 'Read'),
     env,
   )
   strictEqual(again.stdout, '', '同档不重复提醒')
 
   writeSubagentTranscript(dir, 'main-a', 'abc123', 350) // 回落 30 点，重置额度
-  runHook(GUARD, ['subguard'], subagentToolPayload(files, 'abc123', 'superteam:dev', 'Read'), env)
+  runHook(GUARD, ['subguard'], subagentToolPayload(files, 'abc123', 'agile:dev', 'Read'), env)
   writeSubagentTranscript(dir, 'main-a', 'abc123', 700)
   const converge = runHook(
     GUARD,
     ['subguard'],
-    subagentToolPayload(files, 'abc123', 'superteam:dev', 'Read'),
+    subagentToolPayload(files, 'abc123', 'agile:dev', 'Read'),
     env,
   )
   ok(
@@ -1478,7 +1478,7 @@ test('子代理水位：85% 拒绝扩展类工具、放行 Write 类', () => {
   const write = runHook(
     GUARD,
     ['subguard'],
-    subagentToolPayload(files, 'def456', 'superteam:dev', 'Write'),
+    subagentToolPayload(files, 'def456', 'agile:dev', 'Write'),
     env,
   )
   const writeOut = JSON.parse(write.stdout)
@@ -1488,7 +1488,7 @@ test('子代理水位：85% 拒绝扩展类工具、放行 Write 类', () => {
   const read = runHook(
     GUARD,
     ['subguard'],
-    subagentToolPayload(files, 'def456', 'superteam:dev', 'Read'),
+    subagentToolPayload(files, 'def456', 'agile:dev', 'Read'),
     env,
   )
   const readOut = JSON.parse(read.stdout)
@@ -1505,7 +1505,7 @@ test('子代理水位：发生过自动压缩按临界档处理', () => {
   const r = runHook(
     GUARD,
     ['subguard'],
-    subagentToolPayload(files, 'ghi789', 'superteam:dev', 'Grep'),
+    subagentToolPayload(files, 'ghi789', 'agile:dev', 'Grep'),
     env,
   )
   const out = JSON.parse(r.stdout)
@@ -1520,7 +1520,7 @@ test('子代理水位：SubagentStop 70% 以上拦一次，stop_hook_active 放�
   const blocked = runHook(
     GUARD,
     ['subagent'],
-    subagentStopPayload(files, 'jkl012', 'superteam:dev'),
+    subagentStopPayload(files, 'jkl012', 'agile:dev'),
     env,
   )
   const out = JSON.parse(blocked.stdout)
@@ -1531,7 +1531,7 @@ test('子代理水位：SubagentStop 70% 以上拦一次，stop_hook_active 放�
   const allowed = runHook(
     GUARD,
     ['subagent'],
-    subagentStopPayload(files, 'jkl012', 'superteam:dev', { stop_hook_active: true }),
+    subagentStopPayload(files, 'jkl012', 'agile:dev', { stop_hook_active: true }),
     env,
   )
   strictEqual(allowed.stdout, '')
@@ -1555,7 +1555,7 @@ test('子代理水位：SubagentStop 低水位 / 内部 agent / warn 模式放�
   const rWarn = runHook(
     GUARD,
     ['subagent'],
-    subagentStopPayload(high, 'inner1', 'superteam:dev'),
+    subagentStopPayload(high, 'inner1', 'agile:dev'),
     ctxEnv(dir, { GUARDIAN_CONTEXT_MODE: 'warn' }),
   )
   strictEqual(rWarn.stdout, '', 'warn 模式只记录不拦')
@@ -1565,7 +1565,7 @@ test('子代理水位：SubagentStop 检测到自动压缩也拦', () => {
   const dir = setup()
   const env = ctxEnv(dir, { GUARDIAN_CONTEXT_MODE: 'handoff' })
   const files = writeSubagentTranscript(dir, 'main-g', 'cmp123', 200, { compactPreTokens: 800 })
-  const r = runHook(GUARD, ['subagent'], subagentStopPayload(files, 'cmp123', 'superteam:dev'), env)
+  const r = runHook(GUARD, ['subagent'], subagentStopPayload(files, 'cmp123', 'agile:dev'), env)
   const out = JSON.parse(r.stdout)
   strictEqual(out.decision, 'block')
   ok(out.reason.includes('自动压缩'), r.stdout)

@@ -29,7 +29,7 @@ nexusops:
     scenario: {}                  # nexusops-autotest scenario 覆盖（enabled / spec）；缺省扫 features/**/spec.md 的「业务链路覆盖矩阵」节
     css_prefix: ""                # scoped css 类前缀（react R07 校验口径，如 superone）
 
-  # ② 版本模块（选装，单开关；方法论见 superteam:version-management）
+  # ② 版本模块（选装，单开关；方法论见 project:version-management）
   version:
     enabled: false                # true = SemVer 发版流程 + version-freeze 门禁（Maven 字面布局叠加 pom-sync）；false / 省略 = 不启用，不检查、不阻塞。不生成 rules/versioning.md
 
@@ -38,7 +38,7 @@ nexusops:
     # 统一豁免（规则 ID + 路径 glob；CLI lint / docs check 各自消费本域规则）。
     # 例：
     #   - rule: <规则 ID>
-    #     paths: [plugins/superteam/**]
+    #     paths: [plugins/project/**]
     #     reason: 上游同步期间临时放行
     ignore: []
 

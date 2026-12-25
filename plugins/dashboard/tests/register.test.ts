@@ -18,7 +18,7 @@ function engineStub(
   },
 ): DashboardEngine {
   return {
-    process: { run, spawn: (request) => spawn(request.argv) },
+    process: { run, spawn: (request: { argv: readonly string[] }) => spawn(request.argv) },
     clock: { sleep: async () => {} },
   } as unknown as DashboardEngine
 }

@@ -146,7 +146,7 @@ const SPAWN = (over: Record<string, unknown> = {}): AgentSpawnInput =>
     tool_use_id: 'tu-1',
     prompt: '审查这段代码',
     description: '代码审查',
-    subagentType: 'superteam:code-reviewer',
+    subagentType: 'agile:code-reviewer',
     provider: { plugin: 'engine', tier: 'core' as const },
     parentModel: 'claude-opus-5',
     background: false,
@@ -293,13 +293,13 @@ describe('register 事件流', () => {
   test('turn.complete：usage 入账且子代理经映射归型；无 usage 的 turn 不记', async ($, on) => {
     const { appends } = wire(on)
     await $.session.start(START) // 复位任务台账活跃状态
-    await $.agent.spawn(SPAWN({ subagentType: 'superteam:code-reviewer' })) // 建 agent-1 映射（无活跃 → 兜底 auto 任务）
+    await $.agent.spawn(SPAWN({ subagentType: 'agile:code-reviewer' })) // 建 agent-1 映射（无活跃 → 兜底 auto 任务）
     await $.turn.complete(TURN({ agentId: 'agent-1', usage: USAGE }))
     await $.turn.complete(TURN({ usage: USAGE })) // 主循环 turn
     await $.turn.complete(TURN({ agentId: 'agent-1', usage: undefined })) // 零响应：不落行
     await flush()
     expect(appends).toEqual([
-      ['agent-spawn', 'sess-0001', '/work/app', 'superteam:code-reviewer', 'model=claude-opus-5'],
+      ['agent-spawn', 'sess-0001', '/work/app', 'agile:code-reviewer', 'model=claude-opus-5'],
       [
         'task-start',
         'sess-0001',
@@ -319,7 +319,7 @@ describe('register 事件流', () => {
         'cache_r=45000',
         'cache_w=800',
         'model=claude-opus-5',
-        'agent=superteam:code-reviewer',
+        'agent=agile:code-reviewer',
         'task=auto-sess-000', // 活跃任务存在 → turn 载荷带归账键
       ],
       [

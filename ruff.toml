@@ -31,4 +31,4 @@ convention = "google"
 [lint.per-file-ignores]
 # 测试函数名即规格（与消费项目基线一致：测试模块豁免 D102/D103）。
 "scripts/tests/*" = ["D102", "D103"]
-"plugins/superteam/scripts/tests/*" = ["D102", "D103"]
+"plugins/*/scripts/tests/*" = ["D102", "D103"]

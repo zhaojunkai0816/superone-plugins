@@ -14,12 +14,12 @@
 ---
 status: active        # draft | active | blocked | done | superseded（唯一必填）
 from: <session-id>    # new 自动填：CLAUDE_CODE_SESSION_ID || unknown
-delivery: none        # 可选：superteam 交付目录 id（指向 .claude/delivery/<id>/）
+delivery: none        # 可选：agile 交付目录 id（指向 .claude/delivery/<id>/）
 ---
 ```
 
 - `from` 是写交接的会话；两环境变量都缺时记 `unknown`（血缘以 hook 日志为主）。
-- `delivery` 非 `none` 时 validate 检查 `.claude/delivery/<id>/` 存在——拼错会断 superteam 反查与日志落点。
+- `delivery` 非 `none` 时 validate 检查 `.claude/delivery/<id>/` 存在——拼错会断 agile 反查与日志落点。
 
 ## 状态机
 

@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
+  "name": "agile",
+  "version": "1.0.0",
+  "description": "敏捷开发流：17 角色交付 agent（含 UI 设计与评审）+ director / design / ui / quick / status 入口——交付卡与阶段门控、需求到验收全链编排、原生 worktree 并行、Feature 级 UI 状态契约与交付守卫 hook",
+  "dependencies": [
+    "project",
+    "docs",
+    "autotest",
+    "code-quality",
+    "devops",
+    "code-review",
+    "product",
+    {
+      "name": "security",
+      "marketplace": "nexusops-plugins"
+    },
+    {
+      "name": "ui",
+      "marketplace": "nexusops-plugins"
+    },
+    {
+      "name": "tdd",
+      "marketplace": "nexusops-plugins"
+    },
+    {
+      "name": "product-design",
+      "marketplace": "nexusops-plugins"
+    },
+    {
+      "name": "architecture",
+      "marketplace": "nexusops-plugins"
+    },
+    {
+      "name": "diagramming",
+      "marketplace": "nexusops-plugins"
+    },
+    {
+      "name": "db",
+      "marketplace": "nexusops-plugins"
+    }
+  ],
+  "author": {
+    "name": "zhaojunkai"
+  }
+}

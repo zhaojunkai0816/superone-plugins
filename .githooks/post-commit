@@ -6,7 +6,7 @@ set -uo pipefail
 
 bin="${NEXUSOPS_RULES_BIN:-nexusops-plugins}"
 if command -v "$bin" >/dev/null 2>&1; then
-  detect="$(node plugins/superteam/assets/scripts/provenance.mjs detect 2>/dev/null)" || detect=""
+  detect="$(node plugins/project/assets/scripts/provenance.mjs detect 2>/dev/null)" || detect=""
   if [ -n "$detect" ]; then
     python_bin=""
     for candidate in python3 python py; do

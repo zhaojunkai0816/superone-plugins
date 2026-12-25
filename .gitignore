@@ -40,3 +40,4 @@ MEMORY.md
 .claude/eval/
 scripts/.claude/logs/
 docs/references/
+plugins/*/.claude-plugin/types/

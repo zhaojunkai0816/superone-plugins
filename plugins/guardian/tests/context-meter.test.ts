@@ -112,9 +112,17 @@ function wire(on: On) {
     value: [
       {
         id: 'agent-x',
-        type: 'superteam:dev',
+        type: 'agile:dev',
         description: 'subtask',
         status: 'running',
+        kind: 'local_agent',
+        taskStatus: 'running',
+        label: 'subtask',
+        startTime: 0,
+        cwd: '/work',
+        tokenCount: 0,
+        tokenSamples: [],
+        hasRow: false,
       },
     ],
   }))
@@ -389,7 +397,7 @@ describe('session.start 初始水位行', () => {
       $.turn.step({ turnId: 't', index: 0, model: 'm', messageCount: 1, agentId: 'agent-x' }),
     )
     await flush()
-    expect(statuses.at(-1)).toBe(`上下文 0/1M（0%）${sidOf(sidRef)} · 子代理 superteam:dev 65%`)
+    expect(statuses.at(-1)).toBe(`上下文 0/1M（0%）${sidOf(sidRef)} · 子代理 agile:dev 65%`)
     expect(toasts).toHaveLength(0)
 
     stepUsage.value = {
@@ -403,9 +411,9 @@ describe('session.start 初始水位行', () => {
       $.turn.step({ turnId: 't', index: 1, model: 'm', messageCount: 2, agentId: 'agent-x' }),
     )
     await flush()
-    expect(statuses.at(-1)).toBe(`上下文 0/1M（0%）${sidOf(sidRef)} · 子代理 superteam:dev 90%`)
+    expect(statuses.at(-1)).toBe(`上下文 0/1M（0%）${sidOf(sidRef)} · 子代理 agile:dev 90%`)
     expect(toasts).toHaveLength(1)
-    expect(toasts[0]).toContain('子代理 superteam:dev 上下文快满了（90%）')
+    expect(toasts[0]).toContain('子代理 agile:dev 上下文快满了（90%）')
   })
 
   test('无 UI 会话（status 抛错）：fail-open 不阻塞 session.start', async ($, on) => {

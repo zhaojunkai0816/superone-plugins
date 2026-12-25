@@ -1,0 +1,27 @@
+{
+  "description": "docs 记忆保鲜与过期占位清理",
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "async": true,
+            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/scripts/docs-hook.sh\" prune-gitkeep.mjs",
+            "timeout": 10,
+            "shell": "bash",
+            "onFailure": "continue"
+          },
+          {
+            "type": "command",
+            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/scripts/docs-hook.sh\" memory-fresh.mjs",
+            "timeout": 10,
+            "shell": "bash",
+            "onFailure": "continue",
+            "statusMessage": "检查记忆和文档是否过期"
+          }
+        ]
+      }
+    ]
+  }
+}

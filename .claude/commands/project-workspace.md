@@ -76,7 +76,10 @@ tar -xzf nexusops-plugins-preset-<版本>.tgz -C "$HOME/.nexusops/preset" --stri
 本仓开发的插件通过 marketplace 注册。首次在本机使用时按需安装：
 
 ```bash
-claude plugin install superteam@nexusops-team-plugins --scope project
+claude plugin install agile@nexusops-team-plugins --scope project
+claude plugin install project@nexusops-team-plugins --scope project
+claude plugin install docs@nexusops-team-plugins --scope project
+claude plugin install worktree@nexusops-team-plugins --scope project
 claude plugin install observability@nexusops-team-plugins --scope user
 claude plugin install guardian@nexusops-team-plugins --scope user
 ```

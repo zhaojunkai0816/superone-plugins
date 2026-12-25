@@ -12,17 +12,22 @@ NexusOps 团队的 Claude Code 插件市场：团队实践体系与运行时基�
 ## 安装
 
 ```text
-/plugin install superteam@nexusops-team-plugins
+/plugin install agile@nexusops-team-plugins
+/plugin install project@nexusops-team-plugins
+/plugin install docs@nexusops-team-plugins
 /plugin install guardian@nexusops-team-plugins
 ```
 
-superteam 的依赖（java / react / vue / code-review 等通用插件）随安装从 `nexusops-plugins` 市场带入。
+agile 与 project 的依赖（java / react / vue / code-review 等通用插件）随安装从 `nexusops-plugins` 市场带入；agile 依赖同市场的 project。
 
 ## 可用插件
 
 | 插件 | 用途 |
 | --- | --- |
-| [superteam](plugins/superteam/README.md) | 团队实践体系：团队协作契约与协作 SOP、敏捷交付编排、项目初始化与团队工程标准、技术栈脚手架、知识库、版本与 worktree、自改进。 |
+| [agile](plugins/agile/README.md) | 敏捷开发流：17 角色交付 agent + director / design / ui / quick / status 入口，交付卡与阶段门控、需求到验收全链编排、原生 worktree 并行、UI 状态契约与交付守卫 hook。 |
+| [project](plugins/project/README.md) | 项目管理：项目初始化 / 上下文建设 / 团队工程标准同步与迁移、技术栈脚手架、协作契约、版本与 worktree 规范、观测与自改进闭环。 |
+| [docs](plugins/docs/README.md) | 文档与知识库治理：知识库建设与整理、/docs:knowledge 的 audit / organize / curate 生命周期、知识文档审查与只读起草、prose 审查候选与记忆保鲜 hook。 |
+| [worktree](plugins/worktree/README.md) | Worktree 生命周期与集成协议：派生、同步、合回、冲突解决与清理；自带合并入口脚本。 |
 | [guardian](plugins/guardian/README.md) | 会话运行时守护与接续：失败循环、并发写冲突、上下文水位，超限强制交接续做。 |
 | [observability](plugins/observability/README.md) | 跨项目观测采集：全事件快照、模式提炼与进程内补采，落全局台账。 |
 | [dashboard](plugins/dashboard/README.md) | 项目驾驶舱入口：`/dashboard` 打开会话、覆盖率、Hooks 门禁与观测台账页面。 |
