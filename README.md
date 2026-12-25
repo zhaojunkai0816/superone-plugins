@@ -36,7 +36,6 @@ superteam 的依赖（java / react / vue / code-review 等通用插件）随安�
 | [code-quality](plugins/code-quality/README.md) | 代码质量度量硬门：CRAP 风险分 / 源码变异与 AC 样例变异 / 结构重复检测。 |
 | [devops](plugins/devops/README.md) | 本地 Docker 资产：镜像选型/多架构构建/Dockerfile/compose 编排。纯 CLI 形态，不注册常驻 MCP。 |
 | [product](plugins/product/README.md) | 团队产品需求与契约规范：需求分流与文档守卫 hook + epic/feature 与 story 契约 + 技术规格与 ADR 边界。 |
-| [security](plugins/security/README.md) | 安全插件：安全编码防御清单 + 前端反调试反爬 + 例行安全核验 + 项目安全审查 + 授权全链路红队化渗透演练。 |
 | [mysql](plugins/mysql/README.md) | MySQL 查询通道（CLI skill）：表结构/元数据查询与只读 SQL 执行，连接信息走项目配置载体。 |
 
 市场目录位于 `.claude-plugin/marketplace.json`。

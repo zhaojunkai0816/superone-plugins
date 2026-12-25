@@ -90,12 +90,6 @@
       "version": "1.0.0"
     },
     {
-      "name": "security",
-      "source": "./plugins/security",
-      "description": "安全插件：安全编码防御清单 + 前端反调试反爬 + 例行安全核验（security:verifier）+ 项目安全审查（/security:audit）+ 授权全链路红队化渗透演练（/security:pentest，仅限书面授权目标；核心工具链必装，缺失即停）。",
-      "version": "1.16.4"
-    },
-    {
       "name": "mysql",
       "source": "./plugins/mysql",
       "description": "MySQL 查询通道（CLI skill，零常驻进程）：表结构/元数据查询与只读 SQL 执行（建议只读账号）。连接信息只放项目 project.local.yaml，不进仓库；库表设计与零停机迁移方法论归 db 插件",
