@@ -25,14 +25,6 @@
       "marketplace": "nexusops-plugins"
     },
     {
-      "name": "better-project",
-      "marketplace": "nexusops-plugins"
-    },
-    {
-      "name": "better-harness",
-      "marketplace": "nexusops-plugins"
-    },
-    {
       "name": "architecture",
       "marketplace": "nexusops-plugins"
     },
