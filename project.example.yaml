@@ -3,7 +3,7 @@
 # 复制为 project.yaml 填团队共享配置（入库）；机器私有值另建 project.local.yaml
 # （同结构，gitignore，读取时深合并覆盖 project.yaml）。
 # 顶层键固定 nexusops，按消费方分节：project / preset / rules / version / exemptions / knowledge / refactor / autotest_loop / mutation / env。
-# 解析统一由 nexusops-plugins CLI 负责（bash hook 不解析 YAML）。规范见 .claude/rules/plugin-development.md。
+# 解析统一由 nexusops-plugins CLI 负责（bash hook 不解析 YAML）。
 
 nexusops:
   # ⓪ 跨插件共享项目信息

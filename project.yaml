@@ -1,5 +1,5 @@
 # project.yaml —— 团队共享配置（入库）；机器私有值另建 project.local.yaml（gitignore，深合并覆盖）。
-# 顶层键 nexusops 分节；载体规范见 .claude/rules/plugin-development.md，schema 见 project.example.yaml。
+# 顶层键 nexusops 分节；schema 见 project.example.yaml。
 # 规则豁免由 nexusops-plugins CLI 与 nexusops-knowledge docs check 读取。
 
 nexusops:

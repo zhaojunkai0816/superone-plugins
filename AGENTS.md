@@ -13,7 +13,7 @@ NexusOps 团队的 Claude Code 插件仓库（团队市场）：团队实践体�
 - `plugins/<name>/` —— 团队插件（`superteam` / `guardian` / `observability` / `dashboard` / `java` / `python` / `go` / `react` / `vue` / `autotest` / `code-review` / `code-quality` / `devops` / `product` / `mysql`）
 - `scripts/` —— 本仓开发脚本
 - `.githooks/` —— 提交门禁
-- `.claude/rules/` —— 插件开发规范
+- `.claude/rules/` —— 反模式红线
 - `.claude/commands/project-workspace.md` —— 本仓工作空间初始化命令
 - `project.yaml` / `project.example.yaml` —— 本仓团队配置与配置字段表真相源
 - `update-plugins.py` / `update-plugins-cli.py` —— 刷新本机已安装的团队插件与全局 CLI 包
@@ -40,6 +40,6 @@ NexusOps 团队的 Claude Code 插件仓库（团队市场）：团队实践体�
 
 ## 插件开发规范
 
-- 通用结构以官方 `plugin-dev` 为准；团队约束见 `.claude/rules/plugin-authoring.md` 与 `.claude/rules/plugin-development.md`。
+- 通用结构以官方 `plugin-dev` 为准。
 - 跨市场依赖写成 `{ "name": "<插件>", "marketplace": "nexusops-plugins" }`，同市场依赖写插件名字符串。
 - 消费项目配置载体（`project.yaml` / `project.local.yaml`）由 `nexusops-plugins` CLI 解析；bash hook 不解析 YAML。
