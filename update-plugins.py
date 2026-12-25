@@ -16,7 +16,7 @@ import sys
 import tempfile
 from pathlib import Path
 
-MARKETPLACE = "nexusops-team-plugins"
+MARKETPLACE = "superone-plugins"
 CONFIG_DIR = Path(os.environ.get("CLAUDE_CONFIG_DIR") or os.path.expanduser("~/.claude"))
 INSTALLED_JSON = CONFIG_DIR / "plugins" / "installed_plugins.json"
 USER_SETTINGS = CONFIG_DIR / "settings.json"

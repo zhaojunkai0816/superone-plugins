@@ -59,7 +59,7 @@ python3 "${CLAUDE_PLUGIN_ROOT}/scripts/validate.py" config <项目根>
 
 - `project.yaml`：缺则复制 `project.example.yaml` 填实。必落键 `project.name`、`rules.provenance.enabled`、`rules.push.protected_branches`、`knowledge.enabled`；按方案补 `preset`、`rules.lint.scan_paths`、`autotest_loop`。已存在只补缺键，不覆盖。
 - `project.local.yaml` 与 `.example`：机器私有 KEY 收口，`nexusops.env` 只放占位符；`.gitignore` 排除 local 文件。细节读 `${CLAUDE_PLUGIN_ROOT}/references/init/plugin-enablement.md`。
-- `.claude/settings.json`：python3 最小 merge 补 `extraKnownMarketplaces`、`enabledPlugins` 子集与 `worktree.baseRef: head`；round-trip 校验失败还原不落盘。缺装插件由主会话 `claude plugin install <id>@<所属市场> --scope project` 补装（团队插件 `@nexusops-team-plugins`，通用插件 `@nexusops-plugins`）。
+- `.claude/settings.json`：python3 最小 merge 补 `extraKnownMarketplaces`、`enabledPlugins` 子集与 `worktree.baseRef: head`；round-trip 校验失败还原不落盘。缺装插件由主会话 `claude plugin install <id>@<所属市场> --scope project` 补装（团队插件 `@superone-plugins`，通用插件 `@nexusops-plugins`）。
 
 ### 门禁与接入
 

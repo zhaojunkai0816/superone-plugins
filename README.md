@@ -1,24 +1,17 @@
-# NexusOps 团队插件市场
+# superone-plugins
 
 NexusOps 团队的 Claude Code 插件市场：团队实践体系与运行时基础设施。通用方法论与技术栈插件由 `nexusops-plugins` 市场提供，本市场插件按需依赖它们。
 
 ## 添加插件市场
 
 ```text
-/plugin marketplace add zhaojunkai0816/nexusops-team-plugins
+/plugin marketplace add zhaojunkai0816/superone-plugins
 /plugin marketplace add zhaojunkai0816/nexusops-plugins
 ```
 
 ## 安装
 
-```text
-/plugin install agile@nexusops-team-plugins
-/plugin install project@nexusops-team-plugins
-/plugin install docs@nexusops-team-plugins
-/plugin install guardian@nexusops-team-plugins
-```
-
-agile 与 project 的依赖（java / react / vue / code-review 等通用插件）随安装从 `nexusops-plugins` 市场带入；agile 依赖同市场的 project。
+各插件安装命令见对应插件 README；团队插件市场为 `superone-plugins`，通用插件市场为 `nexusops-plugins`。
 
 ## 可用插件
 
@@ -53,7 +46,7 @@ agile 与 project 的依赖（java / react / vue / code-review 等通用插件�
 | lint / 格式化 | `bash scripts/lint-repo.sh` |
 | 测试 | `bash scripts/test-repo.sh`（`--node` / `--python`） |
 | 全量总检 | `bash scripts/check-repo.sh` |
-| 清单校验 | `python3 scripts/check-manifests.py`、`claude plugin validate plugins/<name>` |
+| 清单校验 | `python3 scripts/check-manifests.py`（`plugin.json` 与 `marketplace.json` 的 version / description 须逐字一致）、`claude plugin validate plugins/<name>` |
 | 发版 | `bash scripts/release-plugins.sh --patch\|--minor\|--major <插件...> --message "<信息>"` |
 | 本机插件刷新 | `python3 update-plugins.py` |
 | 本机 CLI 刷新 | `python3 update-plugins-cli.py` |

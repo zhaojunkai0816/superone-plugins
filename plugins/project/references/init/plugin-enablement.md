@@ -60,9 +60,9 @@
 
 | 项 | 做法 |
 | --- | --- |
-| 项目 settings | python3 最小 merge 写 `.claude/settings.json`：补 `extraKnownMarketplaces.nexusops-plugins` 与 `extraKnownMarketplaces.nexusops-team-plugins`（git 源 `ref: dev`）与 `enabledPlugins` 子集（插件 ID 按所属市场：团队插件 `@nexusops-team-plugins`，通用插件 `@nexusops-plugins`）；round-trip 失败还原不落盘，已有条目只补不改，`permissions.allow` 不动 |
+| 项目 settings | python3 最小 merge 写 `.claude/settings.json`：补 `extraKnownMarketplaces.nexusops-plugins` 与 `extraKnownMarketplaces.superone-plugins`（git 源 `ref: dev`）与 `enabledPlugins` 子集（插件 ID 按所属市场：团队插件 `@superone-plugins`，通用插件 `@nexusops-plugins`）；round-trip 失败还原不落盘，已有条目只补不改，`permissions.allow` 不动 |
 | worktree 基线 | git 项目同一 merge 补 `"worktree": { "baseRef": "head" }`；缺则补、已有不覆盖；从当前本地分支最新提交派生 |
-| 安装 | 读本机 `~/.claude/plugins/installed_plugins.json`；缺失由主会话 `claude plugin install <id>@<所属市场> --scope project`（团队插件 `@nexusops-team-plugins`，通用插件 `@nexusops-plugins`） 补装，scope=user 或已装跳过，失败如实提示、重启生效 |
+| 安装 | 读本机 `~/.claude/plugins/installed_plugins.json`；缺失由主会话 `claude plugin install <id>@<所属市场> --scope project`（团队插件 `@superone-plugins`，通用插件 `@nexusops-plugins`） 补装，scope=user 或已装跳过，失败如实提示、重启生效 |
 | 全新机器 | committed 声明不触发新机器拉取；队友先手装一次 `project` 才能跑本 skill，安装命令见 project-workspace 的「插件补齐」步骤 |
 | 其他 | MCP 仍按需 `.mcp.json` 不强制全队 |
 

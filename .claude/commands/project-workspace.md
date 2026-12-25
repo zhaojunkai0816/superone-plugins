@@ -76,15 +76,15 @@ tar -xzf nexusops-plugins-preset-<版本>.tgz -C "$HOME/.nexusops/preset" --stri
 本仓开发的插件通过 marketplace 注册。首次在本机使用时按需安装：
 
 ```bash
-claude plugin install agile@nexusops-team-plugins --scope project
-claude plugin install project@nexusops-team-plugins --scope project
-claude plugin install docs@nexusops-team-plugins --scope project
-claude plugin install worktree@nexusops-team-plugins --scope project
-claude plugin install observability@nexusops-team-plugins --scope user
-claude plugin install guardian@nexusops-team-plugins --scope user
+claude plugin install agile@superone-plugins --scope project
+claude plugin install project@superone-plugins --scope project
+claude plugin install docs@superone-plugins --scope project
+claude plugin install worktree@superone-plugins --scope project
+claude plugin install observability@superone-plugins --scope user
+claude plugin install guardian@superone-plugins --scope user
 ```
 
-团队插件来自 `nexusops-team-plugins` 市场，通用插件来自 `nexusops-plugins` 市场。带 hook 的插件默认项目级启用；跨项目基础设施 `observability`（观测采集）与 `guardian`（运行时守护与上下文水位）用 `--scope user`。已安装跳过。
+团队插件来自 `superone-plugins` 市场，通用插件来自 `nexusops-plugins` 市场。带 hook 的插件默认项目级启用；跨项目基础设施 `observability`（观测采集）与 `guardian`（运行时守护与上下文水位）用 `--scope user`。已安装跳过。
 
 ## 6. 收尾复核
 

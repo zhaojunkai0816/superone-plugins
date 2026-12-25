@@ -1,5 +1,5 @@
 {
-  "name": "nexusops-team-plugins",
+  "name": "superone-plugins",
   "description": "NexusOps 团队插件市场：团队实践体系与运行时基础设施（agile 敏捷开发流 / project 项目管理 / docs 文档与知识库治理 / worktree 集成协议 / refactor 存量重构专项 / guardian 会话守护与交接 / observability 观测采集 / dashboard 驾驶舱）。通用方法论与技术栈插件来自 nexusops-plugins 市场。",
   "owner": {
     "name": "zhaojunkai"

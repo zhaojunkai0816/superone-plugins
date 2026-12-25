@@ -1,4 +1,4 @@
-# nexusops-team-plugins
+# superone-plugins
 
 NexusOps 团队的 Claude Code 插件仓库（团队市场）：团队实践体系与运行时基础设施。通用方法论与技术栈插件在 `nexusops-plugins` 市场，本仓插件通过跨市场依赖引用它们。
 

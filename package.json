@@ -1,5 +1,5 @@
 {
-  "name": "nexusops-team-plugins-workspace",
+  "name": "superone-plugins-workspace",
   "private": true,
   "version": "0.0.0",
   "description": "团队插件仓开发工具链（eslint / prettier / ruff 的 devDeps 与脚本入口）；不是发布包",
