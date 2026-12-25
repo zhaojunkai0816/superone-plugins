@@ -38,7 +38,7 @@ rules 是项目自定的真相源。update 可以加减，但每项修改前必�
 
 ### 协作契约形态对账
 
-对照模板是项目 `.claude/rules/collaboration-contract.md` 与 `project:collaboration-contract` 的 `collaboration-contract.md` reference。缺新增条目时提议补行，用户确认后落盘。只补缺失条目，不改项目特化内容：项目版是运行时真相源，模板只作补丁比对，不整体替换。
+对照模板是项目 `.claude/rules/collaboration-contract.md` 与 `project` 插件的 `assets/templates/collaboration-contract.md.tmpl`。缺新增条目时提议补行，用户确认后落盘。只补缺失条目，不改项目特化内容：项目版是运行时真相源，模板只作补丁比对，不整体替换。
 
 ## 退役契约对账（每次必跑）
 

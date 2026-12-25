@@ -40,8 +40,7 @@
 
 ### `collaboration-contract.md`
 
-- 整文件 cp，逐字一致不重打。
-- 源：`project:collaboration-contract` 的 `collaboration-contract.md` reference（`${CLAUDE_PLUGIN_ROOT}/skills/collaboration-contract/references/collaboration-contract.md`；不可用时用 Glob 定位 `**/collaboration-contract/references/collaboration-contract.md`）。
+- copy `assets/templates/collaboration-contract.md.tmpl` → check；无占位符，整文件原样落盘，逐字一致不重打。
 - 目标项目 `.claude/rules/`。
 
 ### 代码探索

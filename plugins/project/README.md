@@ -21,7 +21,7 @@ claude plugin install project@superone-plugins --scope project
 ## 能力
 
 - `project-scaffold`：各技术栈版本基线、骨架、必配配置与对账。
-- `collaboration-contract`：团队人机协作契约与项目 rules 模板。
+- 协作契约：`assets/templates/collaboration-contract.md.tmpl`，项目初始化时整文件复制到 `.claude/rules/`。
 - `version-management`：选装的 SemVer、提交规范与发版门禁。
 - `observation` / `self-improving`：观测台账报告与学习事件沉淀。
 - hooks：环境体检、提交纪律门禁；记忆保鲜与知识库治理在 `docs` 插件，worktree 协议在 `worktree` 插件。
