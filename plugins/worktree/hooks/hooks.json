@@ -10,21 +10,7 @@
             "timeout": 10,
             "shell": "bash",
             "onFailure": "continue",
-            "statusMessage": "检查其他会话是否在改文件"
-          }
-        ]
-      }
-    ],
-    "UserPromptSubmit": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/scripts/worktree.sh\" prompt",
-            "timeout": 5,
-            "shell": "bash",
-            "onFailure": "continue",
-            "statusMessage": "收到新指令，确认并发会话知情"
+            "statusMessage": "检查是否在主工作区写文件"
           }
         ]
       }
@@ -38,22 +24,7 @@
             "timeout": 10,
             "shell": "bash",
             "onFailure": "continue",
-            "statusMessage": "清理上次会话的过期状态"
-          }
-        ]
-      }
-    ],
-    "PostToolUse": [
-      {
-        "matcher": "Bash|PowerShell",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/scripts/worktree.sh\" postok",
-            "timeout": 10,
-            "shell": "bash",
-            "onFailure": "continue",
-            "statusMessage": "记录命令改动的文件"
+            "statusMessage": "会话开始检查是否需要同步远端代码"
           }
         ]
       }

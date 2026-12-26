@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
-# worktree.sh —— worktree 工作空间写门入口。
+# worktree.sh —— worktree hook 启动器。
 #
-# 只做解释器解析链 + nexusops-plugins env 注入 + exec Node 引擎；逻辑全在 worktree.mjs。
+# 只做解释器解析链 + nexusops-plugins env 注入 + exec Python 引擎；逻辑全在 worktree_hook.py。
 # nexusops-plugins env 提供 project.yaml/project.local.yaml 的 nexusops.env（WORKTREE_* 配置）。
-# Node 缺失静默 exit 0（失败静默红线）。用法：worktree.sh prewrite|prompt|session
+# Python 缺失静默 exit 0（失败静默红线）。用法：worktree.sh prewrite|session
 set -uo pipefail
 dir="$(cd "$(dirname "$0")" 2>/dev/null && pwd)" || exit 0
 mode="${1:-}"
@@ -15,12 +15,12 @@ if [ -n "$rules_bin" ]; then
   set +a
   export NEXUSOPS_RULES_BIN="${NEXUSOPS_RULES_BIN:-$rules_bin}"
 fi
-node_bin=""
-for cand in node node.exe; do
+py_bin=""
+for cand in python3 python py; do
   if command -v "$cand" >/dev/null 2>&1 && "$cand" --version >/dev/null 2>&1; then
-    node_bin="$cand"
+    py_bin="$cand"
     break
   fi
 done
-[ -n "$node_bin" ] || exit 0
-exec "$node_bin" "${dir}/worktree.mjs" "$mode"
+[ -n "$py_bin" ] || exit 0
+exec "$py_bin" "${dir}/worktree_hook.py" "$mode"

@@ -11,7 +11,7 @@ usage() {
 
   --node      只跑 Node 测试（plugins/*/hooks/tests、plugins/*/tests）
   --python    只跑 Python 脚本测试（自研插件 scripts/tests）
-  -- <参数>   透传给 node --test（如 plugins/worktree/hooks/tests/worktree.test.mjs）
+  -- <参数>   透传给 node --test（如 plugins/agile/tests/ui-states.test.mjs）
 
 默认全量。退出码: 0 全绿；1 任一失败；2 用法错误。
 EOF
@@ -80,7 +80,7 @@ run_python() {
     fail=1
     return
   }
-  for tests_dir in plugins/*/scripts/tests; do
+  for tests_dir in plugins/*/scripts/tests plugins/*/hooks/scripts/tests; do
     [ -d "$tests_dir" ] || continue
     run "$py" -m unittest discover -s "$tests_dir" -p 'test_*.py'
   done

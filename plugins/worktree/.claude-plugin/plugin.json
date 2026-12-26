@@ -1,8 +1,8 @@
 {
   "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
   "name": "worktree",
-  "version": "1.1.0",
-  "description": "Worktree 生命周期与集成协议 + 工作空间写门：派生、同步、合回、冲突解决与清理；主工作区写门、并发写冲突与工作空间租约；worktree-integration skill 与合并入口脚本",
+  "version": "2.0.0",
+  "description": "Worktree 生命周期与集成协议：`merge-worktree` skill（可直接人工调用：私有分支优先 Rebase + FF，零碎提交 Squash，共享分支才 Merge；含 --check 策略建议与自动清理）+ PreToolUse 主工作区写门与 SessionStart 会话同步两个无状态 hook",
   "author": {
     "name": "zhaojunkai"
   }
