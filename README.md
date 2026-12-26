@@ -20,8 +20,8 @@ NexusOps 团队的 Claude Code 插件市场：团队实践体系与运行时基�
 | [agile](plugins/agile/README.md) | 敏捷开发流：17 角色交付 agent + director / design / ui / quick / status 入口，交付卡与阶段门控、需求到验收全链编排、原生 worktree 并行、UI 状态契约与交付守卫 hook。 |
 | [project](plugins/project/README.md) | 项目管理：项目初始化 / 上下文建设 / 团队工程标准同步与迁移、技术栈脚手架、协作契约、版本与 worktree 规范、观测与自改进闭环。 |
 | [docs](plugins/docs/README.md) | 文档与知识库治理：知识库建设与整理、/docs:knowledge 的 audit / organize / curate 生命周期、知识文档审查与只读起草、prose 审查候选与记忆保鲜 hook。 |
-| [worktree](plugins/worktree/README.md) | Worktree 生命周期与集成协议：派生、同步、合回、冲突解决与清理；自带合并入口脚本。 |
-| [guardian](plugins/guardian/README.md) | 会话运行时守护与接续：失败循环、并发写冲突、上下文水位，超限强制交接续做。 |
+| [worktree](plugins/worktree/README.md) | Worktree 生命周期与集成协议 + 工作空间写门：主工作区写门、并发写冲突与工作空间租约。 |
+| [guardian](plugins/guardian/README.md) | 会话运行时失败循环止损：连败提醒与首因提示。 |
 | [observability](plugins/observability/README.md) | 跨项目观测采集：全事件快照、模式提炼与进程内补采，落全局台账。 |
 | [dashboard](plugins/dashboard/README.md) | 项目驾驶舱入口：`/dashboard` 打开会话、覆盖率、Hooks 门禁与观测台账页面。 |
 | [java](plugins/java/README.md) | Java 后端编码规范 skill 集 + PostToolUse lint hook：DDD 分层/校验/日志/异常/缓存/并发/敏感数据/接口文档/单测/Flyway/Maven/性能取证。 |

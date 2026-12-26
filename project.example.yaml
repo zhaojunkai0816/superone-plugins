@@ -85,17 +85,13 @@ nexusops:
   env: {}
     # JAVA_LINT_FAILURE_MODE: open
     # NEXUSOPS_RULES_BIN: /usr/local/bin/nexusops-plugins
-    # guardian 主工作区写门（默认 off，项目显式设 deny 才拦主检出写入）
-    # GUARDIAN_MAIN_CHECKOUT_MODE: deny
-    # guardian 上下文水位（键语义见 guardian README；窗口按显式配置 → 项目映射/内置表 → [1m]/别名推断 → 1M）
-    # GUARDIAN_CONTEXT_MODE: warn
-    # GUARDIAN_CONTEXT_WINDOW: 200000
-    # GUARDIAN_MODEL_WINDOWS: "my-gateway-alias=1m,another-alias=200k"
-    # GUARDIAN_CONTEXT_WARN: 70
-    # GUARDIAN_CONTEXT_HANDOFF: 85
-    # GUARDIAN_CONTEXT_CRITICAL: 90
-    # 自交接与工作空间租约（键语义见 guardian README）
-    # HANDOFF_MAX_BUDGET_USD: off       # 拉起后继会话预算上限（美元），默认不限制；设数字才封顶
-    # HANDOFF_PERMISSION_MODE: acceptEdits
-    # GUARDIAN_LEASE_MODE: remind
-    # GUARDIAN_LEASE_TTL: 30
+    # worktree 主工作区写门（默认 off，项目显式设 deny 才拦主检出写入）
+    # WORKTREE_MAIN_CHECKOUT_MODE: deny
+    # worktree 并发门与工作空间租约（键语义见 worktree README）
+    # WORKTREE_CONCURRENCY_MODE: deny
+    # WORKTREE_ACTIVE_MIN: 10
+    # WORKTREE_LEASE_MODE: remind
+    # WORKTREE_LEASE_TTL: 30
+    # guardian 失败循环阈值
+    # GUARDIAN_LOOP_THRESHOLD: 3
+    # 上下文水位与交接配置走 session 插件的 Claude settings env 段（SESSION_CONTEXT_* / SESSION_HANDOFF_*）

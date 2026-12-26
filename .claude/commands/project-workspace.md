@@ -82,9 +82,10 @@ claude plugin install docs@superone-plugins --scope project
 claude plugin install worktree@superone-plugins --scope project
 claude plugin install observability@superone-plugins --scope user
 claude plugin install guardian@superone-plugins --scope user
+claude plugin install session@nexusops-plugins --scope user
 ```
 
-团队插件来自 `superone-plugins` 市场，通用插件来自 `nexusops-plugins` 市场。带 hook 的插件默认项目级启用；跨项目基础设施 `observability`（观测采集）与 `guardian`（运行时守护与上下文水位）用 `--scope user`。已安装跳过。
+团队插件来自 `superone-plugins` 市场，通用插件来自 `nexusops-plugins` 市场。带 hook 的插件默认项目级启用；跨项目基础设施 `observability`（观测采集）、`guardian`（失败循环与并发写门）与公共市场 `session`（上下文水位与交接）用 `--scope user`。已安装跳过。
 
 ## 6. 收尾复核
 

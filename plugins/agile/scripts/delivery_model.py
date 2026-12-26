@@ -401,14 +401,22 @@ def read_frontmatter(path: Path) -> dict[str, str]:
 
 
 def scan_handoffs(root: Path, directory: str) -> list[dict[str, str]]:
-    """只读扫描 .claude/handoff/ 里指向这张卡的交接。"""
-    handoff_dir = Path(root) / ".claude" / "handoff"
-    if not handoff_dir.is_dir():
-        return []
+    """只读扫描用户级交接目录（及旧项目级 .claude/handoff）里指向这张卡的交接。"""
+    candidates: list[Path] = []
+    legacy = Path(root) / ".claude" / "handoff"
+    if legacy.is_dir():
+        candidates.extend(sorted(legacy.glob("handoff-*.md")))
+    user_root = Path(os.environ.get("SESSION_HANDOFF_DIR") or Path.home() / ".nexusops" / "handoff")
+    if user_root.is_dir():
+        candidates.extend(sorted(user_root.glob("*/handoff-*.md")))
     found: list[dict[str, str]] = []
-    for path in sorted(handoff_dir.glob("handoff-*.md")):
+    seen: set[Path] = set()
+    for path in candidates:
+        if path in seen:
+            continue
+        seen.add(path)
         meta = read_frontmatter(path)
-        if meta.get("delivery") == directory:
+        if meta.get("delivery") == directory or directory in path.name:
             found.append(
                 {
                     "file": path.name,

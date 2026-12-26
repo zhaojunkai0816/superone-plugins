@@ -1,4 +1,4 @@
-// ownership.mjs —— 交付工作空间租约的共享状态（guardian；Node 零依赖）。
+// ownership.mjs —— 交付工作空间租约的共享状态（worktree；Node 零依赖）。
 //
 // 租约（lease）：`<日志根>/state/leases.json`，记录谁正在写某个交付/规格工作空间。
 //   续租不换主人；过期接管时 fence 单调 +1，供旧会话的迟到写入识别执行权已转交。
@@ -24,7 +24,7 @@ export function workspaceKey(rel) {
 
 /** 租约存储文件路径（日志根顶层，命名按状态文件规范）。 */
 function leasesFile(stateDir) {
-  return join(stateDir, 'guardian-lease-state.json')
+  return join(stateDir, 'worktree-lease-state.json')
 }
 
 /**

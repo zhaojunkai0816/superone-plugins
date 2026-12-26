@@ -62,7 +62,7 @@ SKIP 分三档，写在 `description` 或 `DECISIONS.md`，不塞进门控值：
 2. 控源头：能少拿就少拿。大范围搜索派子代理，命令输出落文件，大文件分段读。
 3. 替换结果：用完的大段结果只留结论和出处，比如 `file:line`、日志路径。需要时按出处重读，不靠回忆。
 4. 折叠：阶段产物落盘，比如 `TASKS.md`、`PLAN.md`、`DECISIONS.md`、交接文件。会话只留状态和指针。盘上文件才是事实源。
-5. 摘要兜底：以上都做了还接近水位，走 guardian 交接，不等自动压缩。
+5. 摘要兜底：以上都做了还接近水位，走 session 交接，不等自动压缩。
 
 大范围探索交子代理：
 
@@ -94,12 +94,12 @@ tail -n 40 .claude/logs/gate/<delivery>-<item>.log
 交接：
 
 - 阶段结束把结论写进交付卡或 `TASKS.md`。会话里只留下一步和文件路径。下一阶段不靠回读历史恢复状态。
-- 上下文到 guardian 水位，运行 `/guardian:handoff` 写交接。
+- 上下文到 session 水位，运行 `/session:handoff` 写交接。
   - `What is ruled out`、`Next move`、`Do not` 必填。
   - `User ask (verbatim)` 保留用户原话和关键约束。
   - 交接引用凭证用 `file:line`、日志路径、commit，不复述全文。
   - frontmatter 填 `delivery: <directory>`；正文不复制 `delivery.json` 的状态。
-  - 默认写完停下，给用户 `/agile:director 继续 <directory>`；需要无人值守时由用户显式手动执行 `handoff.sh spawn <file>`，模型不得自行拉起。详见 `references/handoff-integration.md`。
+  - 默认写完停下，给用户 `/agile:director 继续 <directory>`；需要无人值守时由用户显式手动执行 `handoff.py spawn <file>`，模型不得自行拉起。详见 `references/handoff-integration.md`。
 
 ## 敏感改动二次确认
 

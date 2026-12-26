@@ -257,4 +257,4 @@ allowed-tools: Agent, Skill, Read, Write, Edit, Grep, Glob, Bash, ToolSearch, To
 ## 参考
 
 - 测试作用域：[affected-test-scope.md](../skills/agile-delivery-flow/references/affected-test-scope.md)
-- 中断交接：`/guardian:handoff`
+- 中断交接：`/session:handoff`

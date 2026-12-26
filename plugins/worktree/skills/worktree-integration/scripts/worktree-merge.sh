@@ -295,13 +295,6 @@ if [ "$merged_by_content" = 1 ]; then
   echo "已确认内容合入：祖先关系不成立，但 git cherry 确认 ${target_branch} 已包含该分支；继续清理。"
 fi
 
-# 删除 worktree 前先把交接文件复制到主工作区，避免随 worktree 一起删掉。
-if [ "$wt_path" != "none" ] && [ -d "$wt_path/.claude/handoff" ]; then
-  mkdir -p "$main_root/.claude/handoff"
-  cp -f "$wt_path"/.claude/handoff/*.md "$main_root/.claude/handoff/" 2>/dev/null || true
-  echo "已复制交接文件到 $main_root/.claude/handoff/"
-fi
-
 cleanup_ok=1
 if [ "$wt_path" != "none" ]; then
   # 调用方通常在 worktree 内执行合并。先切到主工作区，才能安全移除。

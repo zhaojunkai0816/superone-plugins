@@ -102,7 +102,7 @@ allowed-tools: Agent, Skill, Read, Write, Edit, Grep, Glob, Bash, ToolSearch, To
 
 固定步骤，缺一条都不算交付。
 
-中断例外：任务反复失败没进展、会话要断、guardian 提示失败循环，或上下文到了交接水位，就不硬凑交付。先运行 `/guardian:handoff` 写交接文件，落 `.claude/handoff/`。「已排除的假设」「Do not」必填。
+中断例外：任务反复失败没进展、会话要断、guardian 提示失败循环，或 session 提示上下文到了交接水位，就不硬凑交付。先运行 `/session:handoff` 写交接文件，落用户级 `~/.nexusops/handoff/<项目>/`。「已排除的假设」「Do not」必填。
 
 ### 同步文档
 

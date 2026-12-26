@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
-# handoff.sh —— guardian 交接启动器（解释器解析链 + nexusops-plugins env 注入；逻辑全在 handoff.mjs）。
+# lease.sh —— worktree 工作空间租约启动器（解释器解析链 + nexusops-plugins env 注入；逻辑全在 lease.mjs）。
 #
-# nexusops-plugins env 提供 project.yaml / project.local.yaml 的 nexusops.env（HANDOFF_* 配置）。
-# 用法：handoff.sh new <slug> | validate <file> | prompt <file> | spawn <file> [--force] | release <file> | status [dir] | lineage [dir]
+# nexusops-plugins env 提供 project.yaml / project.local.yaml 的 WORKTREE_LEASE_* 配置。
+# 用法：lease.sh status | release <delivery:<id>|spec:<id>>
 set -uo pipefail
 dir="$(cd "$(dirname "$0")" 2>/dev/null && pwd)" || exit 1
 rules_bin="${NEXUSOPS_RULES_BIN:-}"
@@ -22,7 +22,7 @@ for cand in node node.exe; do
   fi
 done
 if [ -z "$node_bin" ]; then
-  echo "handoff: 未找到可用 node（需要 Node ≥ 24）" >&2
+  echo "lease: 未找到可用 node（需要 Node ≥ 24）" >&2
   exit 1
 fi
-exec "$node_bin" "${dir}/handoff.mjs" "$@"
+exec "$node_bin" "${dir}/lease.mjs" "$@"

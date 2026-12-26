@@ -28,7 +28,7 @@ user-invocable: false
 - 台账按哈希记录时，rebase / squash 前必须确认能对账，否则只用 fast-forward 或 merge。
 - 集成分支串行合入，同一时间只有一个合并者；有合并入口走入口（本 skill 自带 `scripts/worktree-merge.sh`，先 `--check` 再选 `--ff` 或 `--merge`），锁在入口内。
 - 合并脚本从主工作区运行：先 `cd <主工作区>` 再执行 `--ff` 或 `--merge`。不要在 worktree 内跑；删除后调用方 shell 停在旧目录时，hook 会把 `.claude/logs` 写回旧路径，留下空壳目录。
-- 合并成功后入口自动收尾：先把 worktree 的 `.claude/handoff/*.md` 复制到主工作区，再移除 worktree、删本地分支、`worktree prune`。已合入判断先看祖先，集成分支被 rebase 时用 `git cherry` 按 patch-id 兜底；`worktree remove` 只在仅有 ignored 过程产物时用 `--force`，有未提交改动保留现场。需要保留现场时加 `--keep-worktree`。
+- 合并成功后入口自动收尾：移除 worktree、删本地分支、`worktree prune`（交接文件在用户级 `~/.nexusops/handoff/`，随项目共享，无需搬运）。已合入判断先看祖先，集成分支被 rebase 时用 `git cherry` 按 patch-id 兜底；`worktree remove` 只在仅有 ignored 过程产物时用 `--force`，有未提交改动保留现场。需要保留现场时加 `--keep-worktree`。
 - 扁平集成：任务直接合集成分支一次；不让 reviewer、verifier、coordinator 各建一条链、每层 merge。
 - 台账规则作用于集成分支与主检出；单元、交付分支的内部分支策略按项目流程，不在此限。
 

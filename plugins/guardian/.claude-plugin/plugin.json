@@ -1,8 +1,8 @@
 {
   "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
   "name": "guardian",
-  "version": "1.14.3",
-  "description": "会话运行时守护与接续：守失败循环、并发写冲突、上下文水位（常亮状态行 + 强制交接）三个失控面，超限强制交接续做（单活跃槽、结构门禁、工作空间租约），/guardian:handoff 手动交接与续做提示词，/guardian:status 看板。",
+  "version": "2.0.0",
+  "description": "会话运行时失败循环止损：同命令连败达阈值提醒与首因提示，/guardian:status 看板。",
   "author": {
     "name": "zhaojunkai"
   }
