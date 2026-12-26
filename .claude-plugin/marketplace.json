@@ -1,6 +1,6 @@
 {
   "name": "superone-plugins",
-  "description": "NexusOps 团队插件市场：团队实践体系与运行时基础设施（agile 敏捷开发流 / project 项目管理 / docs 文档与知识库治理 / worktree 集成协议 / refactor 存量重构专项 / guardian 会话守护 / observability 观测采集 / dashboard 驾驶舱）。通用方法论与技术栈插件来自 nexusops-plugins 市场。",
+  "description": "NexusOps 团队插件市场：团队实践体系与运行时基础设施（agile 敏捷开发流 / project 项目管理 / docs 文档与知识库治理 / worktree 集成协议 / refactor 存量重构专项 / observability 观测采集 / dashboard 驾驶舱）。通用方法论与技术栈插件来自 nexusops-plugins 市场。",
   "owner": {
     "name": "zhaojunkai"
   },
@@ -28,12 +28,6 @@
       "source": "./plugins/worktree",
       "description": "Worktree 生命周期与集成协议 + 工作空间写门：派生、同步、合回、冲突解决与清理；主工作区写门、并发写冲突与工作空间租约；worktree-integration skill 与合并入口脚本",
       "version": "1.1.0"
-    },
-    {
-      "name": "guardian",
-      "source": "./plugins/guardian",
-      "description": "会话运行时失败循环止损：同命令连败达阈值提醒与首因提示，/guardian:status 看板。",
-      "version": "2.0.0"
     },
     {
       "name": "observability",

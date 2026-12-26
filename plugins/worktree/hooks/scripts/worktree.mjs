@@ -90,7 +90,7 @@ const CONCURRENCY_MODE = (() => {
   return m === 'remind' || m === 'off' ? m : 'deny'
 })()
 // 主工作区写门：主检出是集成检出，不承载写操作，写项目内文件前先派生 worktree。
-// 默认 off——全局安装的 guardian 不替其他项目做「主工作区不可写」的决策；项目在
+// 默认 off——全局安装的 worktree 不替其他项目做「主工作区不可写」的决策；项目在
 // 项目在 nexusops.env 里显式设 WORKTREE_MAIN_CHECKOUT_MODE=deny 才拦。off / deny。
 // gitignore 覆盖的协作产物（.claude/logs、.claude/todo 等）不触发；linked worktree 内放行。
 const MAIN_CHECKOUT_MODE = (() => {
@@ -457,7 +457,7 @@ function leaseGate(key) {
   const pluginRoot = String(process.env.CLAUDE_PLUGIN_ROOT || '').trim()
   const leaseScript = pluginRoot
     ? join(pluginRoot, 'scripts', 'lease.sh')
-    : 'plugins/guardian/scripts/lease.sh'
+    : 'plugins/worktree/scripts/lease.sh'
   const text =
     `这个工作空间正由另一个会话写入（${out.lease.by}，最近写入 ${fmtStamp(out.lease.renewed)}）。\n` +
     `同时改会互相覆盖：等对方收尾后再写；若那个会话已经结束，运行 \`bash "${leaseScript}" release ${key}\` 接管（租约 ${Math.round(LEASE_TTL_MS / 60000)} 分钟后自动过期）。`

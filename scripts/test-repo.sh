@@ -11,7 +11,7 @@ usage() {
 
   --node      只跑 Node 测试（plugins/*/hooks/tests、plugins/*/tests）
   --python    只跑 Python 脚本测试（自研插件 scripts/tests）
-  -- <参数>   透传给 node --test（如 plugins/guardian/tests/context-meter.test.ts）
+  -- <参数>   透传给 node --test（如 plugins/worktree/hooks/tests/worktree.test.mjs）
 
 默认全量。退出码: 0 全绿；1 任一失败；2 用法错误。
 EOF

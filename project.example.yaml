@@ -92,6 +92,4 @@ nexusops:
     # WORKTREE_ACTIVE_MIN: 10
     # WORKTREE_LEASE_MODE: remind
     # WORKTREE_LEASE_TTL: 30
-    # guardian 失败循环阈值
-    # GUARDIAN_LOOP_THRESHOLD: 3
     # 上下文水位与交接配置走 session 插件的 Claude settings env 段（SESSION_CONTEXT_* / SESSION_HANDOFF_*）
