@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""校验 marketplace.json 与 plugins/ 下 plugin.json 一致，并查必载 skill 的插件是否在 dependencies（跨市场依赖写 {name, marketplace}）。
+"""校验 marketplace.json 与 plugins/ 下 plugin.json 一致，并查必载 skill 的插件是否在 dependencies。
 
-用法：python3 scripts/check-manifests.py（仓库根执行）
+跨市场依赖写 {name, marketplace}。用法：python3 scripts/check-manifests.py（仓库根执行）
 退出码：0 一致；1 有问题。
 """
 
