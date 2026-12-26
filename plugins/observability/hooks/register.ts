@@ -28,8 +28,8 @@ import type { EngineInterface, On, PluginOptions } from 'claude-code'
 //      mod 实例即会话级，活跃任务放模块级状态即可；会话结束不感知（V1 如实不做，
 //      无 end 超时任务由报告侧标 auto-closed）。
 //
-// 台账写入口不变：$.fs.write 是整文件替换（非 append 且有 4MiB 上限）——一律
-// $.process.run 起 obs-bridge.mjs → nexusops-observability capture --append（CLI 侧统一做轮转/权限/开关，单写入口）。
+// 唯一落点是 superone-daemon 的本地库：$.fs.write 是整文件替换（非 append 且有 4MiB 上限）——一律
+// $.process.run 起 obs-capture.mjs --append 经 socket 写 daemon（event / turn / task，失败不静默降级）。
 // 双记去重放报告侧：同会话有 skill-prompt/agent-spawn 时 nexusops-observability report 只认 mod 行
 // （「mod 事件优先、快照兜底」，见报告 §6 口径备忘）。
 
@@ -400,7 +400,7 @@ function append(
       return $.process.run(
         [
           node,
-          `${$.plugin.root}/hooks/scripts/obs-bridge.mjs`,
+          `${$.plugin.root}/hooks/scripts/obs-capture.mjs`,
           '--append',
           etype,
           sid,

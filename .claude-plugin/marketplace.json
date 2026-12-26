@@ -32,7 +32,7 @@
     {
       "name": "observability",
       "source": "./plugins/observability",
-      "description": "跨项目观测采集：全事件快照、模式提炼与进程内补采，落全局台账。",
+      "description": "跨项目观测采集：全事件快照与进程内补采，统一写 superone-daemon 本地库（session / event / turn / task / detail）。",
       "version": "1.0.1"
     },
     {

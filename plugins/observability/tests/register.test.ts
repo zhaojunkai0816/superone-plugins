@@ -87,7 +87,7 @@ function wire(on: On, sid = 'sess-0001', spawnDeny: DenySwitch = {}, toolDeny: D
       return { value: proc(program === 'node' ? 0 : 1) }
     }
     runs.push([...e.argv])
-    if (program === 'node' && String(script).endsWith('obs-bridge.mjs') && flag === '--append') {
+    if (program === 'node' && String(script).endsWith('obs-capture.mjs') && flag === '--append') {
       expect(e.init?.timeoutMs, 'append 带超时兜底').toBe(APPEND_TIMEOUT_MS)
       appends.push(rest)
       return { value: proc(0) }
@@ -167,7 +167,9 @@ describe('register 纯函数', () => {
 
   test('skillNameOf：裸名+插件名拼 plugin:skill；已带命名空间/无插件名原样', () => {
     expect(skillNameOf('commit', 'plugin-dev')).toBe('plugin-dev:commit')
-    expect(skillNameOf('better-harness:better-project-harness', 'ainmm')).toBe('better-harness:better-project-harness')
+    expect(skillNameOf('better-harness:better-project-harness', 'ainmm')).toBe(
+      'better-harness:better-project-harness',
+    )
     expect(skillNameOf('commit', undefined)).toBe('commit')
     expect(skillNameOf('commit', '')).toBe('commit')
   })
@@ -381,13 +383,13 @@ describe('register 事件流', () => {
     ])
   })
 
-  test('append 走单写入口：node + 插件内 obs-bridge.mjs --append', async ($, on) => {
+  test('append 走单写入口：node + 插件内 obs-capture.mjs --append', async ($, on) => {
     const { runs } = wire(on, 'sess-append')
     await $.skill.prompt(skillEvent({}))
     await flush()
     const argv = runs[0] ?? []
     expect(argv[0]).toBe('node')
-    expect(String(argv[1])).toContain('obs-bridge.mjs')
+    expect(String(argv[1])).toContain('obs-capture.mjs')
     expect(argv[2]).toBe('--append')
   })
 })

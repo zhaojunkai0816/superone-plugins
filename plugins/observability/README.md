@@ -1,6 +1,6 @@
 # observability
 
-跨项目观测采集：全事件快照、模式提炼与进程内补采，统一写全局 `~/.nexusops/observation/` 台账。本插件只负责采集。
+跨项目观测采集：全事件快照与进程内补采，统一写 superone-daemon 本地库（`~/.nexusops/superone/superone.db`）。本插件只负责采集。
 
 ## 安装
 
@@ -12,20 +12,21 @@ claude plugin install observability@superone-plugins --scope user
 
 ## 采集
 
-- hooks 采集会话、prompt、skill / agent 调度、工具调用、轮次收尾与压缩前事件；`obs-distill.sh` 提炼反复失败、重复操作与工具异常候选。
-- mod `hooks/register.ts` 在进程内补采 skill 展开、agent 启动、token 用量与任务台账。
-- 采集失败、CLI 缺失或总开关关闭一律静默跳过。
+唯一采集入口 `hooks/scripts/obs-capture.mjs`，数据唯一落点是 superone-daemon 的 SQLite（不写文件台账）：
+
+- **settings hook**（stdin 载荷）：`SessionStart` → `session.start` + `event(session-start)`；`SessionEnd` → `session.end` + `event(session-end)`；`UserPromptSubmit` → `event(prompt)` + `detail(prompt)`；`PreToolUse` → `event(skill|agent)`；`PostToolUse` → `event(edit-post|bash-post|skill-read|tool-post)` + `detail(tool-post)`；`Stop` → `event(stop)`；`PreCompact` → `event(compact)`。
+- **mod 补采**（`hooks/register.ts`，经同一脚本 `--append` 模式）：`skill-prompt` / `agent-spawn` / `agent-offer` → `event`；`turn` → `turn.record`（token / 耗时 / 上下文水位 / 模型 / agent / 任务）；`task-start` / `task-end` → `task.start` / `task.end`。
+- 写入失败不降级：daemon 不可用 / 超时 / RPC 返回错误时写 stderr 并 `exit 1`，不会静默跳过。
 
 ## 配置
 
 | 键 | 默认 | 语义 |
 | --- | --- | --- |
 | `AINMM_OBS_ENABLED` | 开 | 观测采集总开关 |
-| `AINMM_OBS_FULL` | 开 | 全记录明细库（prompt 明文 + 完整工具输入） |
-| `AINMM_OBS_SEMANTIC` | 关 | Stop 提炼器的语义候选（耗 token） |
-| `AINMM_OBS_TRACK_READS` | 开 | 记录 Read 直读 skill / reference 事件 |
+| `AINMM_OBS_FULL` | 开 | 写 `observation_detail` 明细（prompt 明文 + 工具输入/响应摘录） |
+| `AINMM_OBS_TRACK_READS` | 开 | 记录 Read 直读 skill 的 `skill-read` 事件 |
 
 ## 依赖
 
-- `nexusops-observability` CLI；缺失时 hook 静默，`obs-doctor` 提示安装。
-- mod 补采层需 Claude Code v2.1.287+。
+- `superone-daemon`：默认 socket `~/.nexusops/superone/daemon.sock`（`SUPERONE_SOCKET` 或 `SUPERONE_HOME` 可覆盖）。
+- `node`（PATH 上可用）；mod 补采层需 Claude Code v2.1.287+。

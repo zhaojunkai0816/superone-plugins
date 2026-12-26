@@ -1,5 +1,5 @@
 {
-  "description": "跨项目观测采集：全事件快照、模式提炼与进程内补采，写全局 ~/.nexusops/observation 台账",
+  "description": "跨项目观测采集：全事件快照与进程内补采，统一写 superone-daemon 本地库（session / event / turn / task / detail）",
   "modules": ["./register.ts"],
   "hooks": {
     "SessionStart": [
@@ -8,14 +8,7 @@
           {
             "type": "command",
             "async": true,
-            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/scripts/obs-hook.sh\" capture",
-            "timeout": 10,
-            "shell": "bash",
-            "onFailure": "continue"
-          },
-          {
-            "type": "command",
-            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/scripts/observability-hook.sh\" obs-doctor.mjs",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/scripts/obs-capture.mjs\"",
             "timeout": 10,
             "shell": "bash",
             "onFailure": "continue"
@@ -29,7 +22,7 @@
           {
             "type": "command",
             "async": true,
-            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/scripts/obs-hook.sh\" capture",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/scripts/obs-capture.mjs\"",
             "timeout": 10,
             "shell": "bash",
             "onFailure": "continue"
@@ -44,7 +37,7 @@
           {
             "type": "command",
             "async": true,
-            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/scripts/obs-hook.sh\" capture",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/scripts/obs-capture.mjs\"",
             "timeout": 10,
             "shell": "bash",
             "onFailure": "continue"
@@ -58,7 +51,7 @@
           {
             "type": "command",
             "async": true,
-            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/scripts/obs-hook.sh\" capture",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/scripts/obs-capture.mjs\"",
             "timeout": 10,
             "shell": "bash",
             "onFailure": "continue"
@@ -72,16 +65,8 @@
           {
             "type": "command",
             "async": true,
-            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/scripts/obs-hook.sh\" capture",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/scripts/obs-capture.mjs\"",
             "timeout": 10,
-            "shell": "bash",
-            "onFailure": "continue"
-          },
-          {
-            "type": "command",
-            "async": true,
-            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/scripts/obs-distill.sh\"",
-            "timeout": 60,
             "shell": "bash",
             "onFailure": "continue"
           }
@@ -94,8 +79,22 @@
           {
             "type": "command",
             "async": true,
-            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/scripts/obs-hook.sh\" capture",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/scripts/obs-capture.mjs\"",
             "timeout": 10,
+            "shell": "bash",
+            "onFailure": "continue"
+          }
+        ]
+      }
+    ],
+    "SessionEnd": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "async": true,
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/scripts/obs-capture.mjs\"",
+            "timeout": 5,
             "shell": "bash",
             "onFailure": "continue"
           }

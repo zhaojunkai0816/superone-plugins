@@ -2,25 +2,19 @@
   "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
   "name": "observability",
   "version": "1.0.1",
-  "description": "跨项目观测采集：全事件快照、模式提炼与进程内补采，落全局台账。",
+  "description": "跨项目观测采集：全事件快照与进程内补采，统一写 superone-daemon 本地库（session / event / turn / task / detail）。",
   "userConfig": {
     "AINMM_OBS_ENABLED": {
       "type": "boolean",
       "title": "观测采集开关",
-      "description": "全局观测采集（~/.nexusops/observation 台账）总开关，默认开；关闭后不再记录 skill 使用事件",
+      "description": "观测采集总开关（写 superone-daemon 本地库），默认开；关闭后不再采集任何观测事件",
       "default": true
     },
     "AINMM_OBS_FULL": {
       "type": "boolean",
       "title": "全记录明细开关",
-      "description": "全记录明细库（detail-<YYYYMM>.jsonl：prompt 明文 + 完整工具输入 + err 标记），默认开；关闭后退回纯聚合口径（只记 skill 名/路径/摘要/分桶）",
+      "description": "明细写入开关（observation_detail 表：prompt 明文 + 完整工具输入/响应摘录），默认开；关闭后只写聚合事件",
       "default": true
-    },
-    "AINMM_OBS_SEMANTIC": {
-      "type": "boolean",
-      "title": "提炼器语义分析开关",
-      "description": "Stop 模式提炼器的 haiku 语义候选（统计候选之外的补充），默认关（耗 token）；关闭时只产出确定性统计候选",
-      "default": false
     },
     "AINMM_OBS_TRACK_READS": {
       "type": "boolean",
