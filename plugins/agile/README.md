@@ -23,4 +23,4 @@ claude plugin install agile@superone-plugins --scope project
 - **17 个交付角色**：product-manager / product-reviewer、uiux-designer / uiux-reviewer、architect、java / python / go / react / vue-developer、security-developer、spec-compliance-reviewer、code-reviewer、docs-reviewer、qa-designer、auto-tester、devops-engineer。
 - **skill**：`agile-delivery-flow`（阶段门控、产物落点、受影响测试集、批量拆分、UI 产物集成）、`agile-agent-protocol`（角色公共契约）、`ui-states`（Feature 级 UI 状态契约）。
 - **hooks**：交付卡守卫、派工完整性守卫。
-- 依赖同市场的 `project`（项目上下文与工程标准）、`docs` 及质量/测试/审查类插件。
+- 依赖同市场的 `project`（项目上下文与工程标准）、`docs`、`ui`（UI 专业能力）及质量/测试/审查类插件。

@@ -106,6 +106,12 @@
       "source": "./plugins/mysql",
       "description": "MySQL 查询通道（CLI skill，零常驻进程）：表结构/元数据查询与只读 SQL 执行（建议只读账号）。连接信息只放项目 project.local.yaml，不进仓库；库表设计与零停机迁移方法论归 db 插件",
       "version": "2.1.6"
+    },
+    {
+      "name": "ui",
+      "source": "./plugins/ui",
+      "description": "UI 专业能力包：一个自包含 ui skill（设计方向、体验架构、视觉与交互、专项界面、设计系统、评审与 a11y）+ 13 个日常命令（init/tokens/document/extract/design/shape/polish/distill/harden/critique/audit/verify/adapt）",
+      "version": "3.0.0"
     }
   ],
   "allowCrossMarketplaceDependenciesOn": [

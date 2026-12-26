@@ -10,7 +10,7 @@ NexusOps 团队的 Claude Code 插件仓库（团队市场）：团队实践体�
 ## 目录结构
 
 - `.claude-plugin/marketplace.json` —— 团队市场注册清单（name / version / description）
-- `plugins/<name>/` —— 团队插件（`agile` / `project` / `docs` / `worktree` / `observability` / `dashboard` / `java` / `python` / `go` / `react` / `vue` / `autotest` / `code-review` / `code-quality` / `devops` / `product` / `mysql`）
+- `plugins/<name>/` —— 团队插件（`agile` / `project` / `docs` / `worktree` / `observability` / `dashboard` / `java` / `python` / `go` / `react` / `vue` / `autotest` / `code-review` / `code-quality` / `devops` / `product` / `mysql` / `ui`）
 - `scripts/` —— 本仓开发脚本
 - `.githooks/` —— 提交门禁
 - `.claude/rules/` —— 反模式红线

@@ -11,12 +11,9 @@
     "devops",
     "code-review",
     "product",
+    "ui",
     {
       "name": "security",
-      "marketplace": "nexusops-plugins"
-    },
-    {
-      "name": "ui",
       "marketplace": "nexusops-plugins"
     },
     {

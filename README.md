@@ -34,6 +34,7 @@ NexusOps 团队的 Claude Code 插件市场：团队实践体系与运行时基�
 | [devops](plugins/devops/README.md) | 本地 Docker 资产：镜像选型/多架构构建/Dockerfile/compose 编排。纯 CLI 形态，不注册常驻 MCP。 |
 | [product](plugins/product/README.md) | 团队产品需求与契约规范：需求分流与文档守卫 hook + epic/feature 与 story 契约 + 技术规格与 ADR 边界。 |
 | [mysql](plugins/mysql/README.md) | MySQL 查询通道（CLI skill）：表结构/元数据查询与只读 SQL 执行，连接信息走项目配置载体。 |
+| [ui](plugins/ui/README.md) | UI 专业能力包：自包含 ui skill（设计方向/体验架构/视觉与交互/设计系统/评审与 a11y）+ 13 个日常命令（init/tokens/document/design/polish/critique/audit/verify 等）。 |
 
 市场目录位于 `.claude-plugin/marketplace.json`。
 

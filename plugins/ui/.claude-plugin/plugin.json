@@ -1,0 +1,9 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
+  "name": "ui",
+  "version": "3.0.0",
+  "description": "UI 专业能力包：一个自包含 ui skill（设计方向、体验架构、视觉与交互、专项界面、设计系统、评审与 a11y）+ 13 个日常命令（init/tokens/document/extract/design/shape/polish/distill/harden/critique/audit/verify/adapt）",
+  "author": {
+    "name": "zhaojunkai"
+  }
+}
