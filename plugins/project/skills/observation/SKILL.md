@@ -101,4 +101,4 @@ nexusops-observability report --since YYYY-MM-DD [--until ...] [--min-sample 20]
 - 漏触发与过度触发是候选信号，不是定罪。
 - 不手算指标：数字只出自 `nexusops-observability report`，模型只解释。
 - 已知局限写进报告「数据来源与覆盖」：子代理 hook 未验证、意图分桶是关键词近似、mod 事件仅 Claude Code ≥v2.1.287、err 判定是尽力解析。
-- 人读查看走驾驶舱「观测台账」页（`/dashboard` 启动），终端不设人读时间线。
+- 人读查看走观测报告（`nexusops-observability report` 输出），终端不设人读时间线。

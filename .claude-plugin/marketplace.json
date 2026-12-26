@@ -1,6 +1,6 @@
 {
   "name": "superone-plugins",
-  "description": "NexusOps 团队插件市场：团队实践体系与运行时基础设施（agile 敏捷开发流 / project 项目管理 / docs 文档与知识库治理 / worktree 集成协议 / refactor 存量重构专项 / observability 观测采集 / dashboard 驾驶舱）。通用方法论与技术栈插件来自 nexusops-plugins 市场。",
+  "description": "NexusOps 团队插件市场：团队实践体系与运行时基础设施（agile 敏捷开发流 / project 项目管理 / docs 文档与知识库治理 / worktree 集成协议 / refactor 存量重构专项 / observability 观测采集）。通用方法论与技术栈插件来自 nexusops-plugins 市场。",
   "owner": {
     "name": "zhaojunkai"
   },
@@ -34,12 +34,6 @@
       "source": "./plugins/observability",
       "description": "跨项目观测采集：全事件快照与进程内补采，统一写 superone-daemon 本地库（session / event / turn / task / detail）。",
       "version": "1.0.1"
-    },
-    {
-      "name": "dashboard",
-      "source": "./plugins/dashboard",
-      "description": "项目驾驶舱入口：/dashboard 启动并打开 NexusOps 驾驶舱网页（总览、会话与子代理 Skill、覆盖率、Hooks 门禁流水、观测台账），服务随会话退出；依赖 nexusops-dashboard 命令",
-      "version": "0.2.2"
     },
     {
       "name": "java",

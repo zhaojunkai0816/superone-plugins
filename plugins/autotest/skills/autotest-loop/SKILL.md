@@ -102,8 +102,6 @@ CLI 默认输出 JSON，失败输出结构化 `error`（`code` / `hint` / `next`
 | `config` | 生效配置与缺项 |
 | `doctor` | 自检配置 / exec / jar / java / summary |
 
-驾驶舱统一走 `/dashboard`；CLI 不提供 `open` / `serve`。
-
 ## summary.json
 
 ```text
